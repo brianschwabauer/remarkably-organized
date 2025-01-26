@@ -61,8 +61,11 @@
 			)}
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			{settings} />
-	{:else if display === 'agenda-week'}
-		<AgendaWeek {timeframe} startWeekOnSunday={settings.date.startWeekOnSunday} />
+	{:else if display === 'agenda-week' || display === 'agenda-week-with-notes'}
+		<AgendaWeek
+			{timeframe}
+			startWeekOnSunday={settings.date.startWeekOnSunday}
+			showNotes={display === 'agenda-week-with-notes'} />
 	{:else if display === 'agenda-day'}
 		<AgendaDay />
 	{:else if display === 'notes-quarter'}

@@ -29,6 +29,7 @@ export type PageTemplate =
 	| 'calendar-month'
 	| 'calendar-month-with-notes'
 	| 'agenda-week'
+	| 'agenda-week-with-notes'
 	| 'agenda-day'
 	| 'notes-year'
 	| 'notes-quarter'

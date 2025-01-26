@@ -1,14 +1,19 @@
 <script lang="ts">
 	import { formatToString, getFirstDayOfWeek, type Timeframe } from '$lib';
+	import Grid from './Grid.svelte';
 
-	let { timeframe = {} as Timeframe, startWeekOnSunday = false } = $props();
+	let {
+		timeframe = {} as Timeframe,
+		startWeekOnSunday = false,
+		showNotes = false,
+	} = $props();
 
 	const weekStart = $derived(
 		new Date(getFirstDayOfWeek(timeframe.start, startWeekOnSunday)),
 	);
 </script>
 
-<div class="week">
+<div class="week" class:with-notes={showNotes}>
 	<div class="hour-label"></div>
 	{#each new Array(24) as _, i (i)}
 		<div class="hour-label">
@@ -41,6 +46,12 @@
 		{/each}
 	{/each}
 </div>
+{#if showNotes}
+	<div class="notes">
+		<h3>Notes</h3>
+		<Grid display="dotted" />
+	</div>
+{/if}
 
 <style lang="scss">
 	.week {
@@ -53,6 +64,9 @@
 		align-items: stretch;
 		grid-auto-flow: column;
 		padding: 0 1rem 0 0;
+		&.with-notes {
+			height: 50%;
+		}
 	}
 	.day {
 		font-size: 0.9em;
@@ -111,6 +125,17 @@
 		small {
 			color: currentColor;
 			font-size: 0.6em;
+		}
+	}
+	.notes {
+		text-align: center;
+		width: 100%;
+		height: 50%;
+		padding: 0;
+		h3 {
+			font-size: 0.9em;
+			font-weight: var(--font-weight-light);
+			margin: 0.55rem 0 0.55rem;
 		}
 	}
 </style>
