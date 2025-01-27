@@ -8,6 +8,7 @@
 		showNotes = false,
 		agendaStart = 0,
 		agendaEnd = 24,
+		twentyFourHourFormat = false,
 	} = $props();
 
 	const weekStart = $derived(
@@ -15,11 +16,17 @@
 	);
 </script>
 
-<div class="week" class:with-notes={showNotes} style="--rows: {agendaEnd - agendaStart};">
+<div
+	class="week"
+	class:with-notes={showNotes}
+	class:twenty-four-hour-format={twentyFourHourFormat}
+	style="--rows: {agendaEnd - agendaStart};">
 	<div class="hour-label"></div>
 	{#each Array.from({ length: agendaEnd - agendaStart + 1 }, (_, i) => i + agendaStart) as i (i)}
 		<div class="hour-label">
-			{#if i !== 24}
+			{#if twentyFourHourFormat}
+				{i}
+			{:else if i !== 24}
 				{i === 12 ? 12 : i % 12}
 				<small>{i < 12 ? 'AM' : 'PM'}</small>
 			{/if}
@@ -59,6 +66,9 @@
 	.week {
 		display: grid;
 		grid-template-columns: 2.5rem repeat(7, 1fr);
+		&.twenty-four-hour-format {
+			grid-template-columns: 2rem repeat(7, 1fr);
+		}
 		grid-template-rows: 1.5rem repeat(var(--rows), 1fr) 0rem;
 		width: 100%;
 		height: 100%;

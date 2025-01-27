@@ -579,6 +579,13 @@
 				{/if}
 
 				<h3>Design</h3>
+				<div class="checkbox">
+					<input
+						type="checkbox"
+						id="twentyFourHourFormat"
+						bind:checked={settings.design.twentyFourHourFormat} />
+					<label for="twentyFourHourFormat">Use 24-hour format</label>
+				</div>
 				<fieldset>
 					<label for="designFont">Font</label>
 					<select id="designFont" bind:value={settings.design.font}>

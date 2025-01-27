@@ -133,6 +133,7 @@ export class PlannerSettings {
 		colorText = $state('#424242');
 		colorLines = $state('#e2e2e2');
 		colorDots = $state('#454545');
+		twentyFourHourFormat = $state(false);
 	})();
 
 	/** Settings for changing the dates of the planner (like start & end dates) */
@@ -497,6 +498,7 @@ export class PlannerSettings {
 				colorText: this.design.colorText,
 				colorLines: this.design.colorLines,
 				colorDots: this.design.colorDots,
+				twentyFourHourFormat: this.design.twentyFourHourFormat,
 			},
 			date: {
 				timezoneOffset: this.date.timezoneOffset,
@@ -591,6 +593,8 @@ export class PlannerSettings {
 			this.design.colorLines = state.design.colorLines;
 		if (state?.design?.colorDots !== undefined)
 			this.design.colorDots = state.design.colorDots;
+		if (state?.design?.twentyFourHourFormat !== undefined)
+			this.design.twentyFourHourFormat = state.design.twentyFourHourFormat;
 
 		// Date Settings
 		if (state?.date?.timezoneOffset !== undefined)

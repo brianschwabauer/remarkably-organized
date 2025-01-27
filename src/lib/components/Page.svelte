@@ -65,11 +65,12 @@
 		<AgendaWeek
 			{timeframe}
 			startWeekOnSunday={settings.date.startWeekOnSunday}
+			twentyFourHourFormat={settings.design.twentyFourHourFormat}
 			showNotes={display === 'agenda-week-with-notes'}
 			agendaStart={settings.weekPage.agendaStart}
 			agendaEnd={settings.weekPage.agendaEnd} />
 	{:else if display === 'agenda-day'}
-		<AgendaDay />
+		<AgendaDay twentyFourHourFormat={settings.design.twentyFourHourFormat} />
 	{:else if display === 'notes-quarter'}
 		<NotesQuarter
 			months={settings.months.filter(
@@ -100,7 +101,7 @@
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			display="rows" />
 	{:else if display === 'notes-day'}
-		<NotesDay />
+		<NotesDay twentyFourHourFormat={settings.design.twentyFourHourFormat} />
 	{:else if display === 'habit-year-by-week'}
 		<HabitsYear
 			{timeframe}
