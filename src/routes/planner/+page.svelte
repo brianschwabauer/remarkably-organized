@@ -454,6 +454,26 @@
 							{/each}
 						</select>
 					</fieldset>
+					{#if settings.weekPage.template === 'agenda-week' || settings.weekPage.template === 'agenda-week-with-notes'}
+						<fieldset>
+							<label for="agendaWeekStart">Agenda from</label>
+							<input
+								type="number"
+								id="agendaWeekStart"
+								min="0"
+								max={settings.weekPage.agendaEnd}
+								step="1"
+								bind:value={settings.weekPage.agendaStart} />
+							<label for="agendaWeekEnd">to</label>
+							<input
+								type="number"
+								id="agendaWeekEnd"
+								min={settings.weekPage.agendaStart}
+								max="24"
+								step="1"
+								bind:value={settings.weekPage.agendaEnd} />
+						</fieldset>
+					{/if}
 					<fieldset>
 						<label for="weekNotePagesAmount">Additional Note Pages</label>
 						<input

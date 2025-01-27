@@ -65,7 +65,9 @@
 		<AgendaWeek
 			{timeframe}
 			startWeekOnSunday={settings.date.startWeekOnSunday}
-			showNotes={display === 'agenda-week-with-notes'} />
+			showNotes={display === 'agenda-week-with-notes'}
+			agendaStart={settings.weekPage.agendaStart}
+			agendaEnd={settings.weekPage.agendaEnd} />
 	{:else if display === 'agenda-day'}
 		<AgendaDay />
 	{:else if display === 'notes-quarter'}

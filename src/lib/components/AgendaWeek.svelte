@@ -6,6 +6,8 @@
 		timeframe = {} as Timeframe,
 		startWeekOnSunday = false,
 		showNotes = false,
+		agendaStart = 0,
+		agendaEnd = 24,
 	} = $props();
 
 	const weekStart = $derived(
@@ -13,11 +15,11 @@
 	);
 </script>
 
-<div class="week" class:with-notes={showNotes}>
+<div class="week" class:with-notes={showNotes} style="--rows: {agendaEnd - agendaStart};">
 	<div class="hour-label"></div>
-	{#each new Array(24) as _, i (i)}
+	{#each Array.from({ length: agendaEnd - agendaStart + 1 }, (_, i) => i + agendaStart) as i (i)}
 		<div class="hour-label">
-			{#if i > 0}
+			{#if i !== 24}
 				{i === 12 ? 12 : i % 12}
 				<small>{i < 12 ? 'AM' : 'PM'}</small>
 			{/if}
@@ -37,7 +39,7 @@
 				{date.toLocaleString('default', { weekday: 'short', timeZone: 'UTC' })}
 			</div>
 		{/if}
-		{#each new Array(24) as _, i (i)}
+		{#each Array.from({ length: agendaEnd - agendaStart }, (_, i) => i + agendaStart) as i (i)}
 			<div
 				class="hour"
 				class:active={timeframe.month === date.getUTCMonth() + 1 &&
@@ -57,7 +59,7 @@
 	.week {
 		display: grid;
 		grid-template-columns: 2.5rem repeat(7, 1fr);
-		grid-template-rows: 1.5rem repeat(24, 1fr);
+		grid-template-rows: 1.5rem repeat(var(--rows), 1fr) 0rem;
 		width: 100%;
 		height: 100%;
 		justify-items: stretch;
@@ -71,6 +73,7 @@
 	.day {
 		font-size: 0.9em;
 		text-align: center;
+		grid-row: 1 / span 1;
 		font-weight: var(--font-weight-light);
 
 		:global(.ordinal) {
@@ -79,7 +82,7 @@
 		}
 	}
 	.hour {
-		border-top: solid 1px var(--outline);
+		border-bottom: solid 1px var(--outline);
 		border-left: solid 1px var(--outline);
 		&.active {
 			background-color: rgba(0, 0, 0, 0.04);
@@ -88,32 +91,8 @@
 	.day ~ .day ~ .day ~ .day ~ .day ~ .day ~ .day ~ .hour {
 		border-right: solid 1px var(--outline);
 	}
-	.day
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour
-		+ .hour {
-		border-bottom: solid 1px var(--outline);
+	.day + .hour {
+		border-top: solid 1px var(--outline);
 	}
 	.hour-label {
 		text-align: center;
@@ -121,7 +100,7 @@
 		font-weight: var(--font-weight-light);
 		font-size: 0.7em;
 		color: var(--text-low);
-		margin-top: -0.5rem;
+		margin-top: -0.3rem;
 		small {
 			color: currentColor;
 			font-size: 0.6em;

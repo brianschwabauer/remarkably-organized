@@ -203,6 +203,8 @@ export class PlannerSettings {
 	readonly weekPage = new (class WeekPageSettings {
 		disable = $state(false);
 		template = $state('agenda-week' as PageTemplate);
+		agendaStart = $state(0);
+		agendaEnd = $state(24);
 		notePagesTemplate = $state('dotted' as PageTemplate);
 		notePagesAmount = $state(0);
 		useWeekSinceYear = $state(true);
@@ -542,6 +544,8 @@ export class PlannerSettings {
 			},
 			weekPage: {
 				disable: this.weekPage.disable,
+				agendaStart: this.weekPage.agendaStart,
+				agendaEnd: this.weekPage.agendaEnd,
 				notePagesTemplate: this.weekPage.notePagesTemplate,
 				notePagesAmount: this.weekPage.notePagesAmount,
 				useWeekSinceYear: this.weekPage.useWeekSinceYear,
@@ -664,6 +668,10 @@ export class PlannerSettings {
 			this.weekPage.disable = state.weekPage.disable;
 		if (state?.weekPage?.notePagesTemplate !== undefined)
 			this.weekPage.notePagesTemplate = state.weekPage.notePagesTemplate;
+		if (state?.weekPage?.agendaStart !== undefined)
+			this.weekPage.agendaStart = state.weekPage.agendaStart;
+		if (state?.weekPage?.agendaEnd !== undefined)
+			this.weekPage.agendaEnd = state.weekPage.agendaEnd;
 		if (state?.weekPage?.notePagesAmount !== undefined)
 			this.weekPage.notePagesAmount = state.weekPage.notePagesAmount;
 		if (state?.weekPage?.useWeekSinceYear !== undefined)
