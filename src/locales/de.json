@@ -1,7 +1,7 @@
 {
 	"week": {
 		"long": "Woche",
-		"short": "WK"
+		"short": "W"
 	},
 	"weekSinceYear": {
 		"long": "Kalenderwoche",

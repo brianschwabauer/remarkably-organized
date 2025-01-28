@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { PlannerSettings, type Timeframe } from '$lib';
 	import { getFontInfo } from '../fonts/fonts';
+	import { _ } from 'svelte-i18n';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -164,12 +165,20 @@
 								class:highlight-middle={highlightStart && highlightEnd}
 								class:highlight-end={highlightEnd && !highlightStart}>
 								<small>
-									{settings.weekPage.useWeekNumbersInSideNav
-										? 'WK'
-										: week.start.toLocaleString('default', {
+									{#if settings.weekPage.useWeekNumbersInSideNav}
+										{#if settings.weekPage.useWeekSinceYear}
+											{@html $_('weekSinceYear.short')}
+										{:else}
+											{@html $_('week.short')}
+										{/if}
+									{:else}
+										{
+											week.start.toLocaleString('default', {
 												month: 'short',
 												timeZone: 'UTC',
-											})}
+											})
+										}
+									{/if}
 								</small>
 								{!settings.weekPage.useWeekNumbersInSideNav
 									? week.start.getUTCDate()
