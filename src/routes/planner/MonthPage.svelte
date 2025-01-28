@@ -4,6 +4,9 @@
 	import SideNav from './SideNav.svelte';
 	import TopNav from './TopNav.svelte';
 
+	import { _ } from 'svelte-i18n';
+	const pageLabel = $_('page.long');
+
 	let { month = {} as Month, settings = {} as PlannerSettings } = $props();
 </script>
 
@@ -22,7 +25,7 @@
 			<TopNav
 				{settings}
 				timeframe={month}
-				breadcrumbs={[{ href: `#${month.id}-pg${i + 2}`, name: `Page ${i + 2}` }]} />
+				breadcrumbs={[{ href: `#${month.id}-pg${i + 2}`, name: `${pageLabel} ${i + 2}` }]} />
 			<Page display={settings.monthPage.notePagesTemplate} {settings} timeframe={month} />
 		</article>
 	{/each}

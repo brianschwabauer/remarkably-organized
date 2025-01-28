@@ -10,5 +10,8 @@
 	"quarter": {
 		"long": "Quarter",
 		"short": "Q"
+	},
+	"page": {
+		"long": "Page"
 	}
 }
