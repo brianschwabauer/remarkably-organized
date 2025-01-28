@@ -117,9 +117,11 @@
 			{#if showQuarterBreadcrumb}
 				<li>
 					<a href="#{year}-q{quarter}">
-						{!showWeekBreadcrumb && !showMonthBreadcrumb && !showDayBreadcrumb
-							? 'Quarter '
-							: 'Q'}{quarter}
+							{#if !showWeekBreadcrumb && !showMonthBreadcrumb && !showDayBreadcrumb}
+								{@html $_('quarter.long') + " "}
+							{:else}
+								{@html $_('quarter.short')}
+							{/if}{quarter}
 					</a>
 				</li>
 			{/if}
@@ -152,7 +154,15 @@
 										: 'short',
 							})}
 						{/if}
-						{#if !showDayBreadcrumb}{@html $_('week')}{:else}WK{/if} <!-- Localized "Week" -->
+						{#if !showDayBreadcrumb && !settings.weekPage.useWeekSinceYear}
+							{@html $_('week.long') + " "}
+						{:else if showDayBreadcrumb && !settings.weekPage.useWeekSinceYear}
+							{@html $_('week.short')}
+						{:else if !showDayBreadcrumb && settings.weekPage.useWeekSinceYear}
+							{@html $_('weekSinceYear.long') + " "}
+						{:else}
+							{@html $_('weekSinceYear.short')}
+						{/if}
 						{settings.weekPage.useWeekSinceYear
 							? timeframe.weekSinceYear
 							: timeframe.weekSinceMonth}
