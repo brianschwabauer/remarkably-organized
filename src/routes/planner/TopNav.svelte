@@ -161,18 +161,27 @@
 			{#if showDayBreadcrumb}
 				<li>
 					<a href="#{timeframe.year}-{timeframe.month}-{timeframe.daySinceMonth}">
-						{timeframe.start.toLocaleString('default', {
-							weekday: 'short',
-							timeZone: 'UTC',
-						})},
-						{timeframe.start.toLocaleString('default', {
-							month: !breadcrumbs.length ? 'long' : 'short',
-							timeZone: 'UTC',
-						})}
-						{@html formatToString(timeframe.daySinceMonth, {
-							type: 'ordinal',
-							html: true,
-						})}
+						{#if Intl.DateTimeFormat().resolvedOptions().locale.startsWith('en')}
+							{timeframe.start.toLocaleString('default', {
+								weekday: 'short',
+								timeZone: 'UTC',
+							})},
+							{timeframe.start.toLocaleString('default', {
+								month: !breadcrumbs.length ? 'long' : 'short',
+								timeZone: 'UTC',
+							})}
+							{@html formatToString(timeframe.daySinceMonth, {
+								type: 'ordinal',
+								html: true,
+							})}
+						{:else}
+							{timeframe.start.toLocaleString('default', {
+								weekday: "long",
+								month: "long",
+								day: "numeric",
+								timeZone: 'UTC',
+							})}
+						{/if}
 					</a>
 				</li>
 			{/if}
