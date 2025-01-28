@@ -88,6 +88,29 @@
 		});
 	}
 
+	const gridTemplates = pageTemplates.filter((t) => {
+		return [
+			'blank',
+			'grid',
+			'grid-small',
+			'grid-large',
+			'dotted',
+			'dotted-small',
+			'dotted-large',
+			// The lined styles have hard-coded line counts, so they
+			// don’t work well on half pages currently:
+			// 'lined',
+			// 'lined-small',
+			// 'lined-large',
+			// 'numbered',
+			// 'numbered-small',
+			// 'numbered-large',
+			// 'todo',
+			// 'todo-small',
+			// 'todo-large',
+		].includes(t.value);
+	});
+
 	let customTimeframe = $state(false);
 	let showHelp = $state(page.url.searchParams.get('help') !== '0');
 	let showMenu = $state(true);
@@ -472,6 +495,16 @@
 								max="24"
 								step="1"
 								bind:value={settings.weekPage.agendaEnd} />
+						</fieldset>
+					{/if}
+					{#if settings.weekPage.template === 'agenda-week-with-notes'}
+						<fieldset>
+							<label for="weekNoteTemplate">Notes Template</label>
+							<select id="weekNoteTemplate" bind:value={settings.weekPage.noteTemplate}>
+								{#each gridTemplates as template (template.value)}
+									<option value={template.value}>{template.name}</option>
+								{/each}
+							</select>
 						</fieldset>
 					{/if}
 					<fieldset>

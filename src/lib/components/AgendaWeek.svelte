@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatToString, getFirstDayOfWeek, type Timeframe } from '$lib';
 	import Grid from './Grid.svelte';
+	import type { PageTemplate } from '../state/collection';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -9,6 +10,7 @@
 		agendaStart = 0,
 		agendaEnd = 24,
 		twentyFourHourFormat = false,
+		noteTemplate = 'dotted' as PageTemplate,
 	} = $props();
 
 	const weekStart = $derived(
@@ -58,7 +60,7 @@
 {#if showNotes}
 	<div class="notes">
 		<h3>Notes</h3>
-		<Grid display="dotted" />
+		<Grid display={noteTemplate} />
 	</div>
 {/if}
 

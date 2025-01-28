@@ -67,6 +67,7 @@
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			twentyFourHourFormat={settings.design.twentyFourHourFormat}
 			showNotes={display === 'agenda-week-with-notes'}
+			noteTemplate={settings.weekPage.noteTemplate}
 			agendaStart={settings.weekPage.agendaStart}
 			agendaEnd={settings.weekPage.agendaEnd} />
 	{:else if display === 'agenda-day'}
