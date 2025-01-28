@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { type CalendarEvent, type Timeframe, getWeek } from '$lib';
 	import Grid from './Grid.svelte';
+	import { _ } from 'svelte-i18n';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -10,6 +11,9 @@
 		useWeekSinceYear = false,
 		showNotes = true,
 	} = $props();
+
+	const weekLabel = $_('week.long');
+	const weekSinceYearLabel = $_('weekSinceYear.short');
 </script>
 
 {#if timeframe?.month}
@@ -30,7 +34,11 @@
 							month: 'short',
 						})}
 					{/if}
-					Week {useWeekSinceYear ? week.weekSinceYear : week.weekSinceMonth}
+					{#if useWeekSinceYear}
+						{weekSinceYearLabel} {week.weekSinceYear}
+					{:else}
+						{weekLabel} {week.weekSinceMonth}
+					{/if}
 				</a>
 			{/each}
 		{/if}

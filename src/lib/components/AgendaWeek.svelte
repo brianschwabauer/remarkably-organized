@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { formatToString, getFirstDayOfWeek, type Timeframe } from '$lib';
+	import { _ } from 'svelte-i18n';
 
 	let { timeframe = {} as Timeframe, startWeekOnSunday = false } = $props();
 
@@ -24,8 +25,22 @@
 			<a
 				class="day"
 				href="#{date.getUTCFullYear()}-{date.getUTCMonth() + 1}-{date.getUTCDate()}">
-				{date.toLocaleString('default', { weekday: 'short', timeZone: 'UTC' })}
-				{@html formatToString(date.getUTCDate(), { type: 'ordinal', html: true })}
+				{#if Intl.DateTimeFormat().resolvedOptions().locale.startsWith('en')}
+					{date.toLocaleString('default', {
+						weekday: 'short',
+						timeZone: 'UTC',
+					})},
+					{@html formatToString(date.getUTCDate(), {
+						type: 'ordinal',
+						html: true,
+					})}
+				{:else}
+					{date.toLocaleString('default', {
+						weekday: 'short',
+						day: 'numeric',
+						timeZone: 'UTC',
+					})}
+				{/if}
 			</a>
 		{:else}
 			<div class="day">
