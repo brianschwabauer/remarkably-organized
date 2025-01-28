@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { type CalendarEvent, type Timeframe, getWeek } from '$lib';
 	import Grid from './Grid.svelte';
+	import type { PageTemplate } from '../state/collection';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -9,6 +10,7 @@
 		showWeekLinks = false,
 		useWeekSinceYear = false,
 		showNotes = true,
+		noteTemplate = 'dotted' as PageTemplate,
 	} = $props();
 </script>
 
@@ -89,7 +91,7 @@
 	{#if showNotes}
 		<div class="notes">
 			<h3>Notes</h3>
-			<Grid display="dotted" />
+			<Grid display={noteTemplate} />
 		</div>
 	{/if}
 {/if}

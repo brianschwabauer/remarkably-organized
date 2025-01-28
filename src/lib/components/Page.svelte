@@ -78,7 +78,8 @@
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			showWeekLinks={!settings.weekPage.disable}
 			useWeekSinceYear={settings.weekPage.useWeekSinceYear}
-			showNotes={display === 'calendar-month-with-notes'} />
+			showNotes={display === 'calendar-month-with-notes'}
+			noteTemplate={settings.monthPage.noteTemplate} />
 	{:else if display === 'notes-week'}
 		<NotesWeek
 			{timeframe}
