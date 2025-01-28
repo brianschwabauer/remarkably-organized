@@ -2,6 +2,7 @@
 	import { formatToString, PlannerSettings, type Timeframe } from '$lib';
 	import HomeIcon from '~icons/material-symbols-light/home-rounded';
 	import { getFontInfo } from '../fonts/fonts';
+	import { _ } from 'svelte-i18n';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -151,7 +152,7 @@
 										: 'short',
 							})}
 						{/if}
-						{#if !showDayBreadcrumb}Week{:else}WK{/if}
+						{#if !showDayBreadcrumb}{@html $_('week')}{:else}WK{/if} <!-- Localized "Week" -->
 						{settings.weekPage.useWeekSinceYear
 							? timeframe.weekSinceYear
 							: timeframe.weekSinceMonth}

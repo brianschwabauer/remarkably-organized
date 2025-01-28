@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { dev } from '$app/environment';
 	import '$lib/styles/global.scss';
+	import '$lib/i18n';
 </script>
 
 <svelte:head>
