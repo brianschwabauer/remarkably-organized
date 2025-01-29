@@ -2,6 +2,7 @@
 	import { formatToString, PlannerSettings, type Timeframe } from '$lib';
 	import HomeIcon from '~icons/material-symbols-light/home-rounded';
 	import { getFontInfo } from '../fonts/fonts';
+	import { _ } from 'svelte-i18n';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -116,9 +117,11 @@
 			{#if showQuarterBreadcrumb}
 				<li>
 					<a href="#{year}-q{quarter}">
-						{!showWeekBreadcrumb && !showMonthBreadcrumb && !showDayBreadcrumb
-							? 'Quarter '
-							: 'Q'}{quarter}
+							{#if !showWeekBreadcrumb && !showMonthBreadcrumb && !showDayBreadcrumb}
+								{@html $_('quarter.long') + " "}
+							{:else}
+								{@html $_('quarter.short')}
+							{/if}{quarter}
 					</a>
 				</li>
 			{/if}
@@ -151,7 +154,15 @@
 										: 'short',
 							})}
 						{/if}
-						{#if !showDayBreadcrumb}Week{:else}WK{/if}
+						{#if !showDayBreadcrumb && !settings.weekPage.useWeekSinceYear}
+							{@html $_('week.long') + " "}
+						{:else if showDayBreadcrumb && !settings.weekPage.useWeekSinceYear}
+							{@html $_('week.short')}
+						{:else if !showDayBreadcrumb && settings.weekPage.useWeekSinceYear}
+							{@html $_('weekSinceYear.long') + " "}
+						{:else}
+							{@html $_('weekSinceYear.short')}
+						{/if}
 						{settings.weekPage.useWeekSinceYear
 							? timeframe.weekSinceYear
 							: timeframe.weekSinceMonth}
@@ -161,18 +172,27 @@
 			{#if showDayBreadcrumb}
 				<li>
 					<a href="#{timeframe.year}-{timeframe.month}-{timeframe.daySinceMonth}">
-						{timeframe.start.toLocaleString('default', {
-							weekday: 'short',
-							timeZone: 'UTC',
-						})},
-						{timeframe.start.toLocaleString('default', {
-							month: !breadcrumbs.length ? 'long' : 'short',
-							timeZone: 'UTC',
-						})}
-						{@html formatToString(timeframe.daySinceMonth, {
-							type: 'ordinal',
-							html: true,
-						})}
+						{#if Intl.DateTimeFormat().resolvedOptions().locale.startsWith('en')}
+							{timeframe.start.toLocaleString('default', {
+								weekday: 'short',
+								timeZone: 'UTC',
+							})},
+							{timeframe.start.toLocaleString('default', {
+								month: !breadcrumbs.length ? 'long' : 'short',
+								timeZone: 'UTC',
+							})}
+							{@html formatToString(timeframe.daySinceMonth, {
+								type: 'ordinal',
+								html: true,
+							})}
+						{:else}
+							{timeframe.start.toLocaleString('default', {
+								weekday: "long",
+								month: "long",
+								day: "numeric",
+								timeZone: 'UTC',
+							})}
+						{/if}
 					</a>
 				</li>
 			{/if}

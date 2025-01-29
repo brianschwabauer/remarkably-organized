@@ -1,0 +1,17 @@
+{
+	"week": {
+		"long": "Week",
+		"short": "WK"
+	},
+	"weekSinceYear": {
+		"long": "Week",
+		"short": "WK"
+	},
+	"quarter": {
+		"long": "Quarter",
+		"short": "Q"
+	},
+	"page": {
+		"long": "Page"
+	}
+}
