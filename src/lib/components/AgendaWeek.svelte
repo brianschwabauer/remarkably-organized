@@ -59,7 +59,6 @@
 </div>
 {#if showNotes}
 	<div class="notes">
-		<h3>Notes</h3>
 		<Grid display={noteTemplate} />
 	</div>
 {/if}
@@ -80,6 +79,7 @@
 		padding: 0 1rem 0 0;
 		&.with-notes {
 			height: 50%;
+			padding: 0 1rem 1rem 0;
 		}
 	}
 	.day {
@@ -123,10 +123,5 @@
 		width: 100%;
 		height: 50%;
 		padding: 0;
-		h3 {
-			font-size: 0.9em;
-			font-weight: var(--font-weight-light);
-			margin: 0.55rem 0 0.55rem;
-		}
 	}
 </style>
