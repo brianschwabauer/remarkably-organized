@@ -15,6 +15,9 @@
 {#if timeframe?.month}
 	{@const numDaysBeforeStart =
 		(timeframe.start.getUTCDay() + 7 - (startWeekOnSunday ? 0 : 1)) % 7}
+	{@const numDaysAfterEnd =
+		(6 - timeframe.end.getUTCDay() + 7 + (startWeekOnSunday ? 0 : 1)) % 7}
+	{@const numDays = timeframe.end.getDate()}
 	<div class="month" class:with-weeks={showWeekLinks} class:with-notes={showNotes}>
 		{#if showWeekLinks}
 			{@const numWeeks =
@@ -24,13 +27,19 @@
 			{#each new Array(numWeeks) as _, i (i)}
 				{@const date = new Date(timeframe.weekStart.getTime() + i * 604800000)}
 				{@const week = getWeek(date, startWeekOnSunday)}
-				<a href="#{week.id}" class="week" class:last-week={i === numWeeks - 1}>
-					{#if !useWeekSinceYear && week.year && week.month && week.month !== timeframe.month}
-						{new Date(Date.UTC(week.year, week.month)).toLocaleString('default', {
-							month: 'short',
-						})}
-					{/if}
-					Week {useWeekSinceYear ? week.weekSinceYear : week.weekSinceMonth}
+				<a
+					href="#{week.id}"
+					class="week"
+					class:top-row={i === 0}
+					class:bottom-row={i === numWeeks - 1}>
+					<div class="week-label">
+						{#if !useWeekSinceYear && week.year && week.month && week.month !== timeframe.month}
+							{new Date(Date.UTC(week.year, week.month)).toLocaleString('default', {
+								month: 'short',
+							})}
+						{/if}
+						Week {useWeekSinceYear ? week.weekSinceYear : week.weekSinceMonth}
+					</div>
 				</a>
 			{/each}
 		{/if}
@@ -40,7 +49,7 @@
 			)}
 			<!-- svelte-ignore a11y_consider_explicit_label -->
 			<a
-				class="day"
+				class="day top-row"
 				href="#{date.getUTCFullYear()}-{date.getUTCMonth() + 1}-{date.getUTCDate()}">
 			</a>
 		{/each}
@@ -48,8 +57,8 @@
 			<a
 				href="#{timeframe.year}-{timeframe.month}-{day + 1}"
 				class="day"
-				class:border-top={day >
-					(6 - timeframe.start.getUTCDay() + 7 + (startWeekOnSunday ? 0 : 1)) % 7}>
+				class:top-row={day < 7 - numDaysBeforeStart}
+				class:bottom-row={day + 1 > numDays - 7 + numDaysAfterEnd}>
 				<div class="date">
 					<small>
 						{new Date(timeframe.start.getTime() + day * 86400000).toLocaleString(
@@ -68,11 +77,11 @@
 				</div>
 			</a>
 		{/each}
-		{#each new Array((6 - timeframe.end.getUTCDay() + 7 + (startWeekOnSunday ? 0 : 1)) % 7) as _, i (i)}
+		{#each new Array(numDaysAfterEnd) as _, i (i)}
 			{@const date = new Date(timeframe.end.getTime() + (i + 1) * 86400000)}
 			<!-- svelte-ignore a11y_consider_explicit_label -->
 			<a
-				class="day border-top"
+				class="day bottom-row"
 				href="#{date.getUTCFullYear()}-{date.getUTCMonth() + 1}-{date.getUTCDate()}">
 			</a>
 		{/each}
@@ -92,7 +101,7 @@
 		grid-auto-rows: 1fr;
 		grid-auto-flow: dense;
 		&.with-weeks {
-			grid-template-columns: 2rem repeat(7, 1fr);
+			grid-template-columns: 1.5rem repeat(7, 1fr);
 		}
 		width: 100%;
 		height: 100%;
@@ -106,21 +115,19 @@
 		}
 		.week {
 			grid-column: 1;
-			writing-mode: vertical-lr;
-			text-orientation: mixed;
-			transform: rotate(180deg);
 			display: flex;
 			align-items: center;
 			justify-content: center;
 			font-size: 0.8em;
 			color: rgba(0, 0, 0, 0.75);
 			border-top: solid 1px var(--outline);
-			border-left: solid 1px var(--outline-high);
-			margin-bottom: -1px;
-			&.last-week {
-				border-top: none;
-				margin-bottom: 0px;
+			&.bottom-row {
+				border-bottom: solid 1px var(--outline);
 			}
+		}
+		.week-label {
+			transform: rotate(180deg);
+			writing-mode: vertical-lr;
 		}
 		.day {
 			display: flex;
@@ -130,8 +137,9 @@
 			font-weight: var(--font-weight-light);
 			border-left: solid 1px var(--outline);
 			line-height: 1;
-			&.border-top {
-				border-top: solid 1px var(--outline);
+			border-top: solid 1px var(--outline);
+			&.bottom-row {
+				border-bottom: solid 1px var(--outline);
 			}
 			small {
 				font-size: 0.65em;
@@ -166,10 +174,27 @@
 				}
 			}
 		}
+		&:not(.with-notes) {
+			.day {
+				&.top-row {
+					border-top: none;
+				}
+				&.bottom-row {
+					border-bottom: none;
+				}
+			}
+			.week {
+				&.top-row {
+					border-top: none;
+				}
+				&.bottom-row {
+					border-bottom: none;
+				}
+			}
+		}
 	}
 	.notes {
 		text-align: center;
-		border-top: solid 1px var(--outline);
 		width: 100%;
 		height: 50%;
 		padding: 0;
