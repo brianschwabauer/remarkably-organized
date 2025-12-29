@@ -109,15 +109,16 @@
 				</a>
 			</div>
 		{/if}
-		{#if settings.collections?.length && settings.coverPage.showCollectionLinks}
+		{#if settings.collections?.filter((c) => c.showInNavigation !== false).length && settings.coverPage.showCollectionLinks}
+			{@const visibleCollections = settings.collections.filter((c) => c.showInNavigation !== false)}
 			<div class="links">
 				{#if plannerLink}<a href={plannerLink}>Planner</a>{/if}
-				{#if plannerLink && settings.collections.length}
+				{#if plannerLink && visibleCollections.length}
 					<span class="separator">/</span>
 				{/if}
-				{#each settings.collections as collection, i (collection.id)}
+				{#each visibleCollections as collection, i (collection.id)}
 					<a href="#{collection.id}">{collection.name}</a>
-					{#if i !== settings.collections.length - 1}
+					{#if i !== visibleCollections.length - 1}
 						<span class="separator">/</span>
 					{/if}
 				{/each}

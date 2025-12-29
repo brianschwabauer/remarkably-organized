@@ -72,4 +72,7 @@ export interface Collection {
 
 	/** The number of pages each item in the collection has */
 	numPagesPerItem?: number;
+
+	/** Whether this collection should appear in navigation links */
+	showInNavigation?: boolean;
 }

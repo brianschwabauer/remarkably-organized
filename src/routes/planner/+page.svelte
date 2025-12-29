@@ -713,8 +713,17 @@
 									min="1"
 									step="1"
 									bind:value={collection.numPagesPerItem} />
-							</fieldset>
-							<button
+						    </fieldset>
+                        </fieldset>
+                        <div class="checkbox">
+							<input
+								type="checkbox"
+								bind:checked={collection.showInNavigation}
+								id="collection-{collection.id}-showInNavigation" />
+							<label for="collection-{collection.id}-showInNavigation">Show in navigation links</label>
+						</div>
+                        <fieldset>
+						    <button
 								type="button"
 								onclick={() => settings.collections.splice(i, 1)}
 								style:color="var(--error)">
@@ -733,6 +742,7 @@
 								numIndexPages: 1,
 								numPagesPerItem: 1,
 								columns: 1,
+								showInNavigation: true,
 							})}>
 						Add New Collection
 					</button>
