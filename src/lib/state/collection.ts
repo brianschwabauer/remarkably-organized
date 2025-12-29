@@ -24,6 +24,7 @@ export type PageTemplate =
 	| 'todo-small'
 	| 'todo-large'
 	| 'tasklist-progress'
+	| 'meeting-notes'
 	| 'calendar-year'
 	| 'calendar-quarter'
 	| 'calendar-month'
@@ -71,4 +72,7 @@ export interface Collection {
 
 	/** The number of pages each item in the collection has */
 	numPagesPerItem?: number;
+
+	/** Whether this collection should appear in navigation links */
+	showInNavigation?: boolean;
 }

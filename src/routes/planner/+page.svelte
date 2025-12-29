@@ -36,6 +36,7 @@
 		{ name: 'To-do List - Medium', value: 'todo' },
 		{ name: 'To-do List - Large', value: 'todo-large' },
 		{ name: 'Task List - Progress', value: 'tasklist-progress' },
+		{ name: 'Meeting Notes', value: 'meeting-notes' },
 		{ name: 'Calendar', value: 'calendar-month' },
 		{ name: 'Calendar - With Notes', value: 'calendar-month-with-notes' },
 		{ name: 'Agenda - Daily', value: 'agenda-day' },
@@ -712,8 +713,17 @@
 									min="1"
 									step="1"
 									bind:value={collection.numPagesPerItem} />
-							</fieldset>
-							<button
+						    </fieldset>
+                        </fieldset>
+                        <div class="checkbox">
+							<input
+								type="checkbox"
+								bind:checked={collection.showInNavigation}
+								id="collection-{collection.id}-showInNavigation" />
+							<label for="collection-{collection.id}-showInNavigation">Show in navigation links</label>
+						</div>
+                        <fieldset>
+						    <button
 								type="button"
 								onclick={() => settings.collections.splice(i, 1)}
 								style:color="var(--error)">
@@ -732,6 +742,7 @@
 								numIndexPages: 1,
 								numPagesPerItem: 1,
 								columns: 1,
+								showInNavigation: true,
 							})}>
 						Add New Collection
 					</button>

@@ -211,11 +211,11 @@
 			</ol>
 		{/if}
 		<div class="spacer"></div>
-		{#if settings.sideNav.showCollectionLinks && settings.collections.length}
+		{#if settings.sideNav.showCollectionLinks && settings.collections.filter((c) => c.showInNavigation !== false).length}
 			<ol class="links">
-				{#each [...settings.collections].reverse() as collection, i (collection.id)}
+				{#each [...settings.collections].reverse().filter((c) => c.showInNavigation !== false) as collection, i (collection.id)}
 					<li><a href="#{collection.id}">{collection.name}</a></li>
-					{#if i !== settings.collections.length - 1}
+					{#if i !== settings.collections.filter((c) => c.showInNavigation !== false).length - 1}
 						<li class="separator">/</li>
 					{/if}
 				{/each}

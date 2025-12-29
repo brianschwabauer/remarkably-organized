@@ -244,6 +244,7 @@ export class PlannerSettings {
 			type: 'dotted',
 			numIndexPages: 2,
 			numPagesPerItem: 1,
+			showInNavigation: true,
 		},
 		{
 			id: 'goals',
@@ -252,6 +253,7 @@ export class PlannerSettings {
 			type: 'habit-year-by-week',
 			numIndexPages: 0,
 			numPagesPerItem: 1,
+			showInNavigation: true,
 		},
 	] as Collection[]);
 
@@ -713,6 +715,7 @@ export class PlannerSettings {
 				lines: collection?.lines,
 				numIndexPages: collection?.numIndexPages ?? 1,
 				numPagesPerItem: collection?.numPagesPerItem ?? 1,
+				showInNavigation: collection?.showInNavigation ?? true,
 			}));
 		}
 	}

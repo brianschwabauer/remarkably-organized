@@ -183,9 +183,9 @@
 			{/if}
 		</ol>
 		<div style="flex: 1"></div>
-		{#if settings.topNav.showCollectionLinks && settings.collections?.length}
+		{#if settings.topNav.showCollectionLinks && settings.collections?.filter((c) => c.showInNavigation !== false).length}
 			<ol class="links">
-				{#each settings.collections as collection, i (collection.id)}
+				{#each settings.collections.filter((c) => c.showInNavigation !== false) as collection, i (collection.id)}
 					<li><a href="#{collection.id}">{collection.name}</a></li>
 				{/each}
 			</ol>
