@@ -13,6 +13,7 @@
 	import AgendaDay from './AgendaDay.svelte';
 	import TaskProgress from './TaskProgress.svelte';
 	import MeetingNotes from './MeetingNotes.svelte';
+	import Kanban from './Kanban.svelte';
 
 	let {
 		display = 'dotted' as Collection['type'],
@@ -50,7 +51,9 @@
 			{settings} />
 	{:else if display === 'tasklist-progress'}
 		<TaskProgress />	{:else if display === 'meeting-notes'}
-		<MeetingNotes />	{:else if display === 'calendar-year'}
+		<MeetingNotes />	{:else if display === 'kanban'}
+		<Kanban {aspectRatio} />
+	{:else if display === 'calendar-year'}
 		<CalendarYear
 			months={settings.months.filter((m) => m.year === timeframe.year)}
 			startWeekOnSunday={settings.date.startWeekOnSunday}

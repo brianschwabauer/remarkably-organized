@@ -37,6 +37,7 @@
 		{ name: 'To-do List - Large', value: 'todo-large' },
 		{ name: 'Task List - Progress', value: 'tasklist-progress' },
 		{ name: 'Meeting Notes', value: 'meeting-notes' },
+		{ name: 'Kanban Board', value: 'kanban' },
 		{ name: 'Calendar', value: 'calendar-month' },
 		{ name: 'Calendar - With Notes', value: 'calendar-month-with-notes' },
 		{ name: 'Agenda - Daily', value: 'agenda-day' },

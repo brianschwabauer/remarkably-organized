@@ -25,6 +25,7 @@ export type PageTemplate =
 	| 'todo-large'
 	| 'tasklist-progress'
 	| 'meeting-notes'
+	| 'kanban'
 	| 'calendar-year'
 	| 'calendar-quarter'
 	| 'calendar-month'
