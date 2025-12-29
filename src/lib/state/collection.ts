@@ -24,6 +24,7 @@ export type PageTemplate =
 	| 'todo-small'
 	| 'todo-large'
 	| 'tasklist-progress'
+	| 'meeting-notes'
 	| 'calendar-year'
 	| 'calendar-quarter'
 	| 'calendar-month'
