@@ -196,6 +196,7 @@ export class PlannerSettings {
 	readonly monthPage = new (class MonthPageSettings {
 		disable = $state(false);
 		template = $state('calendar-month-with-notes' as PageTemplate);
+		noteTemplate = $state('dotted' as PageTemplate);
 		notePagesTemplate = $state('dotted' as PageTemplate);
 		notePagesAmount = $state(2);
 	})();
@@ -542,6 +543,7 @@ export class PlannerSettings {
 			monthPage: {
 				disable: this.monthPage.disable,
 				template: this.monthPage.template,
+				noteTemplate: this.monthPage.noteTemplate,
 				notePagesTemplate: this.monthPage.notePagesTemplate,
 				notePagesAmount: this.monthPage.notePagesAmount,
 			},
@@ -662,6 +664,8 @@ export class PlannerSettings {
 		// Month Page Settings
 		if (state?.monthPage?.disable !== undefined)
 			this.monthPage.disable = state.monthPage.disable;
+		if (state?.monthPage?.noteTemplate !== undefined)
+			this.monthPage.noteTemplate = state.monthPage.noteTemplate;
 		if (state?.monthPage?.notePagesTemplate !== undefined)
 			this.monthPage.notePagesTemplate = state.monthPage.notePagesTemplate;
 		if (state?.monthPage?.notePagesAmount !== undefined)

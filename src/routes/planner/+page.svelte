@@ -436,6 +436,16 @@
 							{/each}
 						</select>
 					</fieldset>
+					{#if settings.monthPage.template === 'calendar-month-with-notes'}
+						<fieldset>
+							<label for="monthNoteTemplate">Notes Template</label>
+							<select id="monthNoteTemplate" bind:value={settings.monthPage.noteTemplate}>
+								{#each gridTemplates as template (template.value)}
+									<option value={template.value}>{template.name}</option>
+								{/each}
+							</select>
+						</fieldset>
+					{/if}
 					<fieldset>
 						<label for="monthNotePagesAmount">Additional Note Pages</label>
 						<input
