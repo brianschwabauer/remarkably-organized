@@ -77,7 +77,7 @@
 		font-size: 0.9em;
 		border-top: solid 1px var(--outline);
 		text-align: center;
-		padding: 0.5rem 0 0;
+		padding: 16px 0 0;
 		font-weight: var(--font-weight-light);
 
 		:global(.ordinal) {

@@ -102,14 +102,14 @@
 		grid-auto-rows: 1fr;
 		grid-auto-flow: dense;
 		&.with-weeks {
-			grid-template-columns: 1.5rem repeat(7, 1fr);
+			grid-template-columns: 48px repeat(7, 1fr);
 		}
 		width: 100%;
 		height: 100%;
 		justify-items: stretch;
 		align-items: stretch;
 		grid-gap: 0px;
-		padding: 0 1rem 1rem;
+		padding: 0 32px 32px;
 		&.with-notes {
 			height: 50%;
 		}
@@ -145,10 +145,10 @@
 				font-size: 0.65em;
 				opacity: 1;
 				color: currentColor;
-				margin: 0.1rem 0.2rem 0 0;
+				margin: 3.2px 6.4px 0 0;
 			}
 			.date {
-				margin: 0.5rem 0.5rem -0.25rem 0;
+				margin: 16px 16px -8px 0;
 				display: flex;
 				justify-content: end;
 				align-items: start;
@@ -157,13 +157,13 @@
 		.events {
 			display: flex;
 			flex-direction: column;
-			gap: 0.35rem;
+			gap: 11.2px;
 			justify-content: space-evenly;
 			flex: 1;
 			.event {
 				font-size: 0.5em;
 				text-align: center;
-				padding: 0 0.25rem;
+				padding: 0 8px;
 				text-wrap: balance;
 			}
 		}

@@ -135,25 +135,25 @@
 		position: relative;
 
 		&:not(.lined) {
-			padding-top: 0.5rem;
+			padding-top: 16px;
 		}
 		&.dotted {
-			height: calc(100% - 1rem);
+			height: calc(100% - 32px);
 		}
 		&.grid {
-			height: calc(100% - 1rem);
+			height: calc(100% - 32px);
 		}
 		&.lined {
-			padding: 0 2rem 1rem;
+			padding: 0 64px 32px;
 		}
 		&.numbered {
-			padding: 0 2rem 1rem;
+			padding: 0 64px 32px;
 		}
 		&.todo {
-			padding: 0 2rem 1rem;
+			padding: 0 64px 32px;
 		}
 		&.agenda {
-			padding: 0 0 1rem;
+			padding: 0 0 32px;
 		}
 	}
 </style>

@@ -34,7 +34,7 @@
 		font-size: 1.1em;
 		border-top: solid 1px var(--outline);
 		text-align: center;
-		padding: 0.5rem 0 0;
+		padding: 16px 0 0;
 		&:nth-child(1),
 		&:nth-child(2) {
 			border-top: none;
@@ -49,7 +49,7 @@
 	}
 	.grid {
 		position: absolute;
-		top: 0.5rem;
+		top: 16px;
 		left: 0;
 		right: 0;
 		bottom: 0;
@@ -70,7 +70,7 @@
 			height: 48px;
 			span {
 				background-color: white;
-				padding: 0.5rem;
+				padding: 16px;
 				font-size: 0.7em;
 				z-index: 1;
 				display: block;

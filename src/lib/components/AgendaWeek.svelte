@@ -66,20 +66,20 @@
 <style lang="scss">
 	.week {
 		display: grid;
-		grid-template-columns: 2.5rem repeat(7, 1fr);
+		grid-template-columns: 80px repeat(7, 1fr);
 		&.twenty-four-hour-format {
-			grid-template-columns: 2rem repeat(7, 1fr);
+			grid-template-columns: 64px repeat(7, 1fr);
 		}
-		grid-template-rows: 1.5rem repeat(var(--rows), 1fr) 0rem;
+		grid-template-rows: 48px repeat(var(--rows), 1fr) 0px;
 		width: 100%;
 		height: 100%;
 		justify-items: stretch;
 		align-items: stretch;
 		grid-auto-flow: column;
-		padding: 0 1rem 0 0;
+		padding: 0 32px 0 0;
 		&.with-notes {
 			height: 50%;
-			padding: 0 1rem 1rem 0;
+			padding: 0 32px 32px 0;
 		}
 	}
 	.day {
@@ -112,7 +112,7 @@
 		font-weight: var(--font-weight-light);
 		font-size: 0.7em;
 		color: var(--text-low);
-		margin-top: -0.3rem;
+		margin-top: -9.6px;
 		small {
 			color: currentColor;
 			font-size: 0.6em;

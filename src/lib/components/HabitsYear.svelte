@@ -91,7 +91,7 @@
 	.year-by-week {
 		display: grid;
 		grid-template-columns: repeat(14, 1fr);
-		padding: 0 2rem 2rem;
+		padding: 0 64px 64px;
 		height: 100%;
 		.weekday {
 			display: flex;
@@ -110,7 +110,7 @@
 			border-bottom: solid 1px var(--outline);
 			border-left: solid 1px var(--outline);
 			line-height: 1;
-			gap: 0.1rem 0;
+			gap: 3.2px 0;
 
 			&.last-col {
 				border-right: solid 1px var(--outline);
@@ -134,11 +134,11 @@
 				font-size: 1em;
 				font-weight: var(--font-weight-normal);
 				opacity: 0.9;
-				line-height: 0.7rem;
+				line-height: 22.4px;
 				:global(.ordinal) {
 					font-size: 0.45em;
 					vertical-align: super;
-					margin-left: 0.05rem;
+					margin-left: 1.6px;
 				}
 			}
 		}
@@ -149,7 +149,7 @@
 		grid-auto-flow: column;
 		grid-template-columns: repeat(12, 1fr);
 		grid-template-rows: repeat(32, 1fr);
-		padding: 0 2rem 2rem;
+		padding: 0 64px 64px;
 		height: 100%;
 		.month {
 			display: flex;
@@ -170,7 +170,7 @@
 			border-right: solid 1px var(--outline);
 			border-bottom: solid 1px var(--outline);
 			line-height: 1;
-			gap: 0 0.2rem;
+			gap: 0 6.4px;
 
 			&.first-row {
 				grid-row: 2;

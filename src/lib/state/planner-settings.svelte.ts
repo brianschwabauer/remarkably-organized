@@ -126,8 +126,8 @@ export class PlannerSettings {
 
 	/** Settings for changing the overall design of the planner */
 	readonly design = new (class DesignSettings {
-		width = $state(810);
-        height = $state(1080);
+		width = $state(1620);
+        height = $state(2160);
 		font = $state('Roboto');
 		fontDisplay = $state('Bebas Neue');
 		colorText = $state('#424242');
@@ -153,7 +153,7 @@ export class PlannerSettings {
 	readonly sideNav = new (class SideNavSettings {
 		disable = $state(false);
 		showCollectionLinks = $state(true);
-		width = $state(56);
+		width = $state(112);
 		leftSide = $state(true);
 		font = $state('Bebas Neue');
 	})();
@@ -162,7 +162,7 @@ export class PlannerSettings {
 	readonly topNav = new (class TopNavSettings {
 		disable = $state(false);
 		showCollectionLinks = $state(true);
-		height = $state(45);
+		height = $state(90);
 		font = $state('Bebas Neue');
 	})();
 

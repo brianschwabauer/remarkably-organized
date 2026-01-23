@@ -31,7 +31,7 @@
 		display: grid;
 		grid-template-rows: auto repeat(25, 1fr);
 		gap: 0; /* Remove gap between rows */
-		padding: 1rem;
+		padding: 32px;
 		width: 100%;
 		height: 100%;
 
@@ -40,7 +40,7 @@
 			grid-template-columns: 3fr 1fr 1fr; /* Adjusted to give more space for tasks */
 			font-weight: bold;
 			text-align: center;
-			padding-bottom: 0.5rem;
+			padding-bottom: 16px;
 			border-bottom: 1px solid var(--outline);
 		}
 
@@ -49,7 +49,6 @@
 			grid-template-columns: 3fr 1fr 1fr; /* Adjusted to give more space for tasks */
 			align-items: center;
 			gap: 0; /* Remove gap between elements in row */
-			height: 2rem; /* Condense row height */
 			border-bottom: 1px solid var(--outline);
 
 			.task-input {
@@ -57,7 +56,7 @@
 				border: none;
 				font-size: 1em;
 				outline: none;
-				padding: 0.25rem 0;
+				padding: 8px 0;
 			}
 
 			.priority {
@@ -65,8 +64,9 @@
 				justify-content: center;
 
 				input[type='checkbox'] {
-					margin: 0;
-					transform: scale(1.2);
+					margin: 4px;
+					transform: scale(2.4);
+                    width: 32px;
 					cursor: pointer;
 				}
 			}
@@ -74,10 +74,10 @@
 			.progress {
 				display: flex;
 				align-items: flex-end;
-				width: 50px;
-				height: 1rem;
+				width: 100px;
+				height: 32px;
 				background-color: #f0f0f0;
-				border-radius: 7px;
+				border-radius: 14px;
 			}
 			.due-progress {
 				display: flex;
@@ -85,9 +85,9 @@
 			}
 			.progress {
 				width: 33%;
-				height: 1rem;
+				height: 32px;
 				background-color: #f0f0f0;
-				border-radius: 7px;
+				border-radius: 14px;
 				position: relative; /* Allows absolute positioning within */
 			}
 		}

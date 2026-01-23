@@ -70,12 +70,12 @@
 		align-items: center;
 		width: 100%;
 		height: 100%;
-		padding: 0 2rem 0;
+		padding: 0 64px 0;
 		h2 {
 			text-align: center;
 			font-size: 0.85em;
 			font-weight: var(--font-weight-normal);
-			padding: 0 0 0.5rem;
+			padding: 0 0 16px;
 		}
 	}
 	.month {
@@ -84,7 +84,7 @@
 		align-items: start;
 		width: 100%;
 		border-bottom: solid 1px var(--outline);
-		padding: 1rem 0 0;
+		padding: 32px 0 0;
 		&:last-child {
 			border-bottom: none;
 		}
@@ -98,7 +98,7 @@
 		grid-template-rows: repeat(6, 1fr);
 		justify-items: center;
 		align-items: center;
-		gap: 0.15rem 0.55rem;
+		gap: 4.8px 17.6px;
 		.label {
 			display: flex;
 			align-items: center;

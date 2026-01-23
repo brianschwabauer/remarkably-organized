@@ -95,7 +95,7 @@
 	<nav
 		class:right={!settings.sideNav.leftSide}
 		style:font-family="'{settings.sideNav.font}'"
-		style:font-size="{getFontInfo(settings.sideNav.font)?.size || 1}rem">
+		style:font-size="{(getFontInfo(settings.sideNav.font)?.size || 32)}px">
 		{#if tabs !== 'none'}
 			<ol class="tabs">
 				{#if tabs === 'years' && settings.years.length > 1}
@@ -259,31 +259,31 @@
 		&.quarter {
 			a {
 				font-size: 1.3em;
-				line-height: 1.3rem;
+				line-height: 41.6px;
 			}
 		}
 		&.week {
 			a {
 				font-size: 1.25em;
-				line-height: 1.3rem;
+				line-height: 41.6px;
 			}
 			small {
 				color: currentColor;
-				line-height: 1.3rem;
+				line-height: 41.6px;
 				font-size: 0.6em;
 				margin-right: 0.15em;
 			}
 		}
 		&.day {
 			.weekday {
-				line-height: 1.3rem;
+				line-height: 41.6px;
 				font-size: 0.55em;
 				margin-right: 0.25em;
 				opacity: 0.7;
 			}
 			a {
 				font-size: 1.25em;
-				line-height: 1.3rem;
+				line-height: 41.6px;
 			}
 		}
 		a {
@@ -294,10 +294,10 @@
 			text-align: center;
 			align-items: center;
 			justify-content: center;
-			padding: 0.75rem 0;
+			padding: 24px 0;
 			color: var(--text-low);
 			font-size: 1.1em;
-			line-height: 1.5rem;
+			line-height: 48px;
 			position: relative;
 			border-radius: var(--radius);
 			&.active {
@@ -443,17 +443,17 @@
 			color: var(--text-low);
 			display: block;
 			height: 100%;
-			padding: 0.5rem 0;
-			font-size: 1rem;
+			padding: 16px 0;
+			font-size: 32px;
 		}
 		&:last-child {
 			a {
-				padding-top: 1rem;
+				padding-top: 32px;
 			}
 		}
 		&:first-child {
 			a {
-				padding-bottom: 1rem;
+				padding-bottom: 32px;
 			}
 		}
 	}

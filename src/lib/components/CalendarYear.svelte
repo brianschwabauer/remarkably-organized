@@ -88,17 +88,17 @@
 		grid-template-columns: repeat(3, 1fr);
 		grid-template-rows: repeat(4, 1fr);
 		align-items: start;
-		gap: 0rem 1.5rem;
+		gap: 0px 48px;
 		flex: 1;
 		width: 100%;
 		height: 100%;
-		padding: 0 1.5rem 3.5rem;
+		padding: 0 48px 112px;
 		h2 {
 			text-align: center;
 			font-size: 1.2em;
 			font-weight: var(--font-weight-normal);
-			padding: 0 0 0.25rem;
-			line-height: 1.2rem;
+			padding: 0 0 8px;
+			line-height: 38.4px;
 		}
 	}
 	.days {
@@ -107,7 +107,7 @@
 		grid-template-rows: repeat(6, 1fr);
 		justify-items: center;
 		align-items: center;
-		gap: 0.15rem 0.25rem;
+		gap: 4.8px 8px;
 		.label {
 			display: flex;
 			align-items: center;
@@ -119,7 +119,7 @@
 		.day {
 			font-size: 1.1em;
 			font-weight: var(--font-weight-light);
-			line-height: 1.3rem;
+			line-height: 41.6px;
 		}
 	}
 </style>

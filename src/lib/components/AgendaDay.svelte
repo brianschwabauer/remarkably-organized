@@ -25,9 +25,9 @@
 <style lang="scss">
 	.day {
 		display: grid;
-		grid-template-columns: 2.5rem 1fr;
+		grid-template-columns: 80px 1fr;
 		&.twenty-four-hour-format {
-			grid-template-columns: 2rem 1fr;
+			grid-template-columns: 64px 1fr;
 		}
 		grid-template-rows: repeat(24, 1fr);
 		width: 100%;
@@ -35,7 +35,7 @@
 		justify-items: stretch;
 		align-items: stretch;
 		grid-auto-flow: column;
-		padding: 1rem 1rem 0 0;
+		padding: 32px 32px 0 0;
 	}
 	.hour {
 		border-top: solid 1px var(--outline);
@@ -46,7 +46,7 @@
 		font-weight: var(--font-weight-light);
 		font-size: 0.7em;
 		color: var(--text-low);
-		margin-top: -0.5rem;
+		margin-top: -16px;
 		small {
 			color: currentColor;
 			font-size: 0.6em;

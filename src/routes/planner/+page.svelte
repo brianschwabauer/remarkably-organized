@@ -865,14 +865,14 @@
 	style:--sidenav-width="{settings.sideNav.disable ? 0 : settings.sideNav.width}px"
 	style:--topnav-height="{settings.topNav.disable ? 0 : settings.topNav.height}px"
 	style:--font="'{font.name}'"
-	style:--font-size="{font.size}rem"
+	style:--font-size="{font.size}px"
 	style:--font-weight-bold={font.boldWeight}
 	style:--font-weight-normal={font.normalWeight}
 	style:--font-weight-light={font.lightWeight}
 	style:--text={settings.design.colorText}
 	style:--outline={settings.design.colorLines}
 	style:--dots-color={settings.design.colorDots}
-	style:font-size="{font.size}rem"
+	style:font-size="{font.size}px"
 	class:side-nav-right={!settings.sideNav.leftSide}>
 	<div id="home"></div>
 	{#if !loadPages}

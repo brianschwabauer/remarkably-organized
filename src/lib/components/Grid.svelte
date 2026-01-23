@@ -82,7 +82,7 @@
 		display: grid;
 		height: 100%;
 		width: 100%;
-		padding: 0 1rem;
+		padding: 0 32px;
 		--dot-position: 8px;
 		--dot-distance: 24px;
 		--dot-large-size: 1px;
@@ -197,7 +197,7 @@
 		font-weight: var(--font-weight-light);
 		height: 100%;
 		padding: 0 0 calc(100% / var(--lines));
-		gap: 0 1rem;
+		gap: 0 32px;
 		.line {
 			color: var(--text);
 			border-bottom: solid 1px var(--outline);
@@ -207,7 +207,7 @@
 			align-items: center;
 			&.todo {
 				font-size: 1.05em;
-				line-height: 0.75rem;
+				line-height: 24px;
 			}
 		}
 	}

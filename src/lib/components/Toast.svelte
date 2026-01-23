@@ -61,9 +61,9 @@
 		color: var(--text);
 		box-shadow: var(--shadow);
 		border-radius: var(--radius-round);
-		font-size: 1rem;
+		font-size: 32px;
 		max-width: min(calc(var(--max-chars) / 2.35), calc(90vw - 6ch));
-		padding: 0.75rem 3ch;
+		padding: 24px 3ch;
 		line-height: 1.25;
 		box-sizing: content-box;
 		word-break: break-all;
