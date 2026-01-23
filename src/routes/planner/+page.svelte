@@ -40,6 +40,7 @@
 		{ name: 'Calendar - With Notes', value: 'calendar-month-with-notes' },
 		{ name: 'Agenda - Daily', value: 'agenda-day' },
 		{ name: 'Agenda - Weekly', value: 'agenda-week' },
+		{ name: 'Agenda - Weekly - With Notes', value: 'agenda-week-with-notes' },
 		{ name: 'Notes - Yearly', value: 'notes-year' },
 		{ name: 'Notes - Quarterly', value: 'notes-quarter' },
 		{ name: 'Notes - Weekly', value: 'notes-week' },
@@ -86,6 +87,29 @@
 			return location === timeframe;
 		});
 	}
+
+	const gridTemplates = pageTemplates.filter((t) => {
+		return [
+			'blank',
+			'grid',
+			'grid-small',
+			'grid-large',
+			'dotted',
+			'dotted-small',
+			'dotted-large',
+			// The lined styles have hard-coded line counts, so they
+			// don’t work well on half pages currently:
+			// 'lined',
+			// 'lined-small',
+			// 'lined-large',
+			// 'numbered',
+			// 'numbered-small',
+			// 'numbered-large',
+			// 'todo',
+			// 'todo-small',
+			// 'todo-large',
+		].includes(t.value);
+	});
 
 	let customTimeframe = $state(false);
 	let showHelp = $state(page.url.searchParams.get('help') !== '0');
@@ -453,6 +477,36 @@
 							{/each}
 						</select>
 					</fieldset>
+					{#if settings.weekPage.template === 'agenda-week' || settings.weekPage.template === 'agenda-week-with-notes'}
+						<fieldset>
+							<label for="agendaWeekStart">Agenda from</label>
+							<input
+								type="number"
+								id="agendaWeekStart"
+								min="0"
+								max={settings.weekPage.agendaEnd}
+								step="1"
+								bind:value={settings.weekPage.agendaStart} />
+							<label for="agendaWeekEnd">to</label>
+							<input
+								type="number"
+								id="agendaWeekEnd"
+								min={settings.weekPage.agendaStart}
+								max="24"
+								step="1"
+								bind:value={settings.weekPage.agendaEnd} />
+						</fieldset>
+					{/if}
+					{#if settings.weekPage.template === 'agenda-week-with-notes'}
+						<fieldset>
+							<label for="weekNoteTemplate">Notes Template</label>
+							<select id="weekNoteTemplate" bind:value={settings.weekPage.noteTemplate}>
+								{#each gridTemplates as template (template.value)}
+									<option value={template.value}>{template.name}</option>
+								{/each}
+							</select>
+						</fieldset>
+					{/if}
 					<fieldset>
 						<label for="weekNotePagesAmount">Additional Note Pages</label>
 						<input
@@ -558,6 +612,13 @@
 				{/if}
 
 				<h3>Design</h3>
+				<div class="checkbox">
+					<input
+						type="checkbox"
+						id="twentyFourHourFormat"
+						bind:checked={settings.design.twentyFourHourFormat} />
+					<label for="twentyFourHourFormat">Use 24-hour format</label>
+				</div>
 				<fieldset>
 					<label for="designFont">Font</label>
 					<select id="designFont" bind:value={settings.design.font}>

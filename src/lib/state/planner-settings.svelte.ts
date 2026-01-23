@@ -133,6 +133,7 @@ export class PlannerSettings {
 		colorText = $state('#424242');
 		colorLines = $state('#e2e2e2');
 		colorDots = $state('#454545');
+		twentyFourHourFormat = $state(false);
 	})();
 
 	/** Settings for changing the dates of the planner (like start & end dates) */
@@ -203,6 +204,9 @@ export class PlannerSettings {
 	readonly weekPage = new (class WeekPageSettings {
 		disable = $state(false);
 		template = $state('agenda-week' as PageTemplate);
+		agendaStart = $state(0);
+		agendaEnd = $state(24);
+		noteTemplate = $state('dotted' as PageTemplate);
 		notePagesTemplate = $state('dotted' as PageTemplate);
 		notePagesAmount = $state(0);
 		useWeekSinceYear = $state(true);
@@ -495,6 +499,7 @@ export class PlannerSettings {
 				colorText: this.design.colorText,
 				colorLines: this.design.colorLines,
 				colorDots: this.design.colorDots,
+				twentyFourHourFormat: this.design.twentyFourHourFormat,
 			},
 			date: {
 				timezoneOffset: this.date.timezoneOffset,
@@ -542,6 +547,9 @@ export class PlannerSettings {
 			},
 			weekPage: {
 				disable: this.weekPage.disable,
+				agendaStart: this.weekPage.agendaStart,
+				agendaEnd: this.weekPage.agendaEnd,
+				noteTemplate: this.weekPage.noteTemplate,
 				notePagesTemplate: this.weekPage.notePagesTemplate,
 				notePagesAmount: this.weekPage.notePagesAmount,
 				useWeekSinceYear: this.weekPage.useWeekSinceYear,
@@ -587,6 +595,8 @@ export class PlannerSettings {
 			this.design.colorLines = state.design.colorLines;
 		if (state?.design?.colorDots !== undefined)
 			this.design.colorDots = state.design.colorDots;
+		if (state?.design?.twentyFourHourFormat !== undefined)
+			this.design.twentyFourHourFormat = state.design.twentyFourHourFormat;
 
 		// Date Settings
 		if (state?.date?.timezoneOffset !== undefined)
@@ -664,6 +674,12 @@ export class PlannerSettings {
 			this.weekPage.disable = state.weekPage.disable;
 		if (state?.weekPage?.notePagesTemplate !== undefined)
 			this.weekPage.notePagesTemplate = state.weekPage.notePagesTemplate;
+		if (state?.weekPage?.noteTemplate !== undefined)
+			this.weekPage.noteTemplate = state.weekPage.noteTemplate;
+		if (state?.weekPage?.agendaStart !== undefined)
+			this.weekPage.agendaStart = state.weekPage.agendaStart;
+		if (state?.weekPage?.agendaEnd !== undefined)
+			this.weekPage.agendaEnd = state.weekPage.agendaEnd;
 		if (state?.weekPage?.notePagesAmount !== undefined)
 			this.weekPage.notePagesAmount = state.weekPage.notePagesAmount;
 		if (state?.weekPage?.useWeekSinceYear !== undefined)

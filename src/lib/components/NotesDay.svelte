@@ -1,5 +1,9 @@
 <script lang="ts">
 	import Grid from './Grid.svelte';
+	
+	let {
+		twentyFourHourFormat = false,
+    } = $props();
 </script>
 
 <div class="day">
@@ -8,8 +12,14 @@
 			{@const hour = i + 5}
 			<div class="hour">
 				<span>
-					{hour % 12 === 0 ? 12 : hour % 12}
-					<small>{hour < 12 ? 'AM' : 'PM'}</small>
+					{#if twentyFourHourFormat}
+						{hour}
+					{:else}
+						{#if hour !== 24}
+							{hour === 12 ? 12 : hour % 12}
+							<small>{hour < 12 ? 'AM' : 'PM'}</small>
+						{/if}
+					{/if}
 				</span>
 			</div>
 		{/each}
