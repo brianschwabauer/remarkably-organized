@@ -109,7 +109,7 @@
 		font-weight: var(--font-weight-light);
 		.collection-item {
 			color: var(--text);
-			border-bottom: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
 			display: flex;
 			align-items: end;
 			svg {

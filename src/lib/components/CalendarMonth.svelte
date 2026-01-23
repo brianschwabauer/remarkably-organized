@@ -120,9 +120,9 @@
 			justify-content: center;
 			font-size: 0.8em;
 			color: rgba(0, 0, 0, 0.75);
-			border-top: solid 1px var(--outline);
+			border-top: 1px dotted var(--outline-thin);
 			&.bottom-row {
-				border-bottom: solid 1px var(--outline);
+				border-bottom: 1px dotted var(--outline-thin);
 			}
 		}
 		.week-label {
@@ -135,11 +135,11 @@
 			justify-content: start;
 			font-size: 1.05em;
 			font-weight: var(--font-weight-light);
-			border-left: solid 1px var(--outline);
+			border-left: 1px dotted var(--outline-thin);
 			line-height: 1;
-			border-top: solid 1px var(--outline);
+			border-top: 1px dotted var(--outline-thin);
 			&.bottom-row {
-				border-bottom: solid 1px var(--outline);
+				border-bottom: 1px dotted var(--outline-thin);
 			}
 			small {
 				font-size: 0.65em;

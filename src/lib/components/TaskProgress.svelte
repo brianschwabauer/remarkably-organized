@@ -41,7 +41,7 @@
 			font-weight: bold;
 			text-align: center;
 			padding-bottom: 16px;
-			border-bottom: 1px solid var(--outline);
+			border-bottom: 1px solid var(--outline-thin);
 		}
 
 		.row {
@@ -49,7 +49,7 @@
 			grid-template-columns: 3fr 1fr 1fr; /* Adjusted to give more space for tasks */
 			align-items: center;
 			gap: 0; /* Remove gap between elements in row */
-			border-bottom: 1px solid var(--outline);
+            border-bottom: 1px dotted var(--outline-thin);
 
 			.task-input {
 				width: 100%;

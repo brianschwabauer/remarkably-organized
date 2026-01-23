@@ -48,7 +48,7 @@
 				class="day"
 				class:first-row={day < 14}
 				class:last-col={day % 14 === 13}
-				class:second-week={day % 14 === 7}>
+				class:second-week={day % 14 === 6}>
 				<div class="date">
 					{@html formatToString(date.getUTCDate(), { type: 'ordinal', html: true })}
 				</div>
@@ -107,22 +107,23 @@
 			font-weight: var(--font-weight-light);
 			align-items: center;
 			justify-content: center;
-			border-bottom: solid 1px var(--outline);
-			border-left: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
+			border-left: 1px dotted var(--outline-thin);
 			line-height: 1;
 			gap: 3.2px 0;
 
 			&.last-col {
-				border-right: solid 1px var(--outline);
+				border-right: 1px dotted var(--outline-thin);
 			}
-			&:last-child {
-				border-right: solid 1px var(--outline);
+			&:last-child:not(.last-col) {
+				border-right: 1px dotted var(--outline-thin);
+                width: calc(100% + 1px);
 			}
 			&.first-row {
-				border-top: solid 1px var(--outline);
+				border-top: 1px dotted var(--outline-thin);
 			}
 			&.second-week {
-				border-left: solid 2px var(--outline-high);
+				border-right: 1px dotted var(--outline-thin);
 			}
 
 			.month {
@@ -159,16 +160,16 @@
 			font-weight: var(--font-weight-bold);
 			opacity: 0.65;
 			grid-row: 1;
-			border-bottom: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
 		}
 		.day {
 			display: flex;
 			font-weight: var(--font-weight-light);
 			align-items: center;
 			justify-content: center;
-			border-left: solid 1px var(--outline);
-			border-right: solid 1px var(--outline);
-			border-bottom: solid 1px var(--outline);
+			border-left: 1px dotted var(--outline-thin);
+			border-right: 1px dotted var(--outline-thin);
+			border-bottom: 1px dotted var(--outline-thin);
 			line-height: 1;
 			gap: 0 6.4px;
 

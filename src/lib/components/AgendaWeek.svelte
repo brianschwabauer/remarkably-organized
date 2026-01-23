@@ -94,17 +94,17 @@
 		}
 	}
 	.hour {
-		border-bottom: solid 1px var(--outline);
-		border-left: solid 1px var(--outline);
+		border-bottom: 1px dotted var(--outline-thin);
+		border-left: 1px dotted var(--outline-thin);
 		&.active {
 			background-color: rgba(0, 0, 0, 0.04);
 		}
 	}
 	.day ~ .day ~ .day ~ .day ~ .day ~ .day ~ .day ~ .hour {
-		border-right: solid 1px var(--outline);
+		border-right: 1px dotted var(--outline-thin);
 	}
 	.day + .hour {
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 	}
 	.hour-label {
 		text-align: center;

@@ -59,8 +59,8 @@
 		}
 	}
 	.month {
-		border-left: solid 1px var(--outline);
-		border-bottom: solid 1px var(--outline);
+		border-left: 1px dotted var(--outline-thin);
+		border-bottom: 1px dotted var(--outline-thin);
 		&:nth-child(3n + 1) {
 			border-left: none;
 		}

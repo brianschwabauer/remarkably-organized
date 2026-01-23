@@ -83,7 +83,7 @@
 		flex: 1;
 		align-items: start;
 		width: 100%;
-		border-bottom: solid 1px var(--outline);
+		border-bottom: 1px dotted var(--outline-thin);
 		padding: 32px 0 0;
 		&:last-child {
 			border-bottom: none;

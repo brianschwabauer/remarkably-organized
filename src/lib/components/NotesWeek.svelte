@@ -50,7 +50,7 @@
 			.day {
 				border-top: none;
 				&:not(:first-child) {
-					border-left: solid 1px var(--outline);
+					border-left: 1px dotted var(--outline-thin);
 				}
 			}
 		}
@@ -68,14 +68,14 @@
 					border-top: none;
 				}
 				&:nth-child(2n) {
-					border-left: solid 1px var(--outline);
+					border-left: 1px dotted var(--outline-thin);
 				}
 			}
 		}
 	}
 	.day {
 		font-size: 0.9em;
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 		text-align: center;
 		padding: 16px 0 0;
 		font-weight: var(--font-weight-light);

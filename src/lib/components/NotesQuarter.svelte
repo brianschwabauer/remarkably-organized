@@ -53,6 +53,6 @@
 		align-items: start;
 		justify-content: center;
 		width: 100%;
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 	}
 </style>

@@ -32,7 +32,7 @@
 <style lang="scss">
 	.day {
 		font-size: 1.1em;
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 		text-align: center;
 		padding: 16px 0 0;
 		&:nth-child(1),
@@ -40,7 +40,7 @@
 			border-top: none;
 		}
 		&:nth-child(2n) {
-			border-left: solid 1px var(--outline);
+			border-left: 1px dotted var(--outline-thin);
 		}
 		:global(.ordinal) {
 			font-size: 0.75em;

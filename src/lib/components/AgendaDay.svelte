@@ -38,7 +38,7 @@
 		padding: 32px 32px 0 0;
 	}
 	.hour {
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 	}
 	.hour-label {
 		text-align: center;
