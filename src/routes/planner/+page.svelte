@@ -115,7 +115,6 @@
 	let showHelp = $state(page.url.searchParams.get('help') !== '0');
 	let showMenu = $state(true);
 	let showAdvancedSettings = $state(false);
-	let enableHighResolution = $state(page.url.searchParams.has('highres'));
 	let loadPages = $state(
 		page.url.searchParams.get('help') === '0' &&
 			(browser || page.url.searchParams.get('load') === '1'),
@@ -132,17 +131,6 @@
 			replaceState(url, {});
 		}
 		settingsUrlInitialized = true;
-	});
-	$effect(() => {
-		const url = new URL(document.location.href);
-		if (enableHighResolution && !url.searchParams.has('highres')) {
-			url.searchParams.set('highres', '');
-			replaceState(url, {});
-		}
-		if (!enableHighResolution && url.searchParams.has('highres')) {
-			url.searchParams.delete('highres');
-			replaceState(url, {});
-		}
 	});
 
 	const debounces = new Map<string, number>();
@@ -218,9 +206,10 @@
 			element.id = 'page-resolution-style';
 			document.head.appendChild(element);
 		}
-		element.innerHTML = `@page {${
-			enableHighResolution ? 'size: 1404px 1872px;' : 'size: 702px 936px;'
-		}margin: 0;}`;
+		element.innerHTML = `@page {
+            size: ${settings.design.width}px ${settings.design.height}px;
+            margin: 0;
+        }`;
 	});
 </script>
 
@@ -286,13 +275,6 @@
 					bind:checked={settings.date.startWeekOnSunday}
 					id="startWeekOnSunday" />
 				<label for="startWeekOnSunday">Start Week on Sunday</label>
-			</div>
-			<div class="checkbox">
-				<input
-					type="checkbox"
-					bind:checked={enableHighResolution}
-					id="enableHighResolution" />
-				<label for="enableHighResolution">Print in high resolution (bigger file)</label>
 			</div>
 
 			{#if showAdvancedSettings}
@@ -877,9 +859,9 @@
 </button>
 <Toast />
 
-<main
-	style:--doc-width="{702}px"
-	style:--doc-height="{702 * (1 / (settings.design.aspectRatio || 1))}px"
+	<main
+	style:--doc-width="{settings.design.width}px"
+	style:--doc-height="{settings.design.height}px"
 	style:--sidenav-width="{settings.sideNav.disable ? 0 : settings.sideNav.width}px"
 	style:--topnav-height="{settings.topNav.disable ? 0 : settings.topNav.height}px"
 	style:--font="'{font.name}'"
@@ -891,8 +873,7 @@
 	style:--outline={settings.design.colorLines}
 	style:--dots-color={settings.design.colorDots}
 	style:font-size="{font.size}rem"
-	class:side-nav-right={!settings.sideNav.leftSide}
-	class:high-res={enableHighResolution}>
+	class:side-nav-right={!settings.sideNav.leftSide}>
 	<div id="home"></div>
 	{#if !loadPages}
 		<article
@@ -962,15 +943,6 @@
 		height: var(--doc-height);
 		content-visibility: auto;
 		contain-intrinsic-size: 1px var(--doc-height);
-	}
-	@media print {
-		:global(main.high-res > article) {
-			transform: scale(2);
-			transform-origin: top left;
-		}
-		:global(main.high-res > article:not(:nth-child(2))) {
-			margin-top: calc(var(--doc-height) * 2);
-		}
 	}
 
 	.menu-trigger {

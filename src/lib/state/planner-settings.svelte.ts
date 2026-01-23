@@ -126,8 +126,8 @@ export class PlannerSettings {
 
 	/** Settings for changing the overall design of the planner */
 	readonly design = new (class DesignSettings {
-		aspectRatio = $state(0.75);
-		width = $state(702);
+		width = $state(810);
+        height = $state(1080);
 		font = $state('Roboto');
 		fontDisplay = $state('Bebas Neue');
 		colorText = $state('#424242');
@@ -153,7 +153,7 @@ export class PlannerSettings {
 	readonly sideNav = new (class SideNavSettings {
 		disable = $state(false);
 		showCollectionLinks = $state(true);
-		width = $state(52);
+		width = $state(56);
 		leftSide = $state(true);
 		font = $state('Bebas Neue');
 	})();
@@ -493,7 +493,7 @@ export class PlannerSettings {
 	private serialize() {
 		return {
 			design: {
-				aspectRatio: this.design.aspectRatio,
+				height: this.design.height,
 				width: this.design.width,
 				font: this.design.font,
 				fontDisplay: this.design.fontDisplay,
@@ -585,9 +585,8 @@ export class PlannerSettings {
 		state: DeepPartial<ReturnType<PlannerSettings['serialize']>> | undefined = undefined,
 	) {
 		// Design Settings
-		if (state?.design?.aspectRatio !== undefined)
-			this.design.aspectRatio = state.design.aspectRatio;
 		if (state?.design?.width !== undefined) this.design.width = state.design.width;
+		if (state?.design?.height !== undefined) this.design.height = state.design.height;
 		if (state?.design?.font !== undefined) this.design.font = state.design.font;
 		if (state?.design?.fontDisplay !== undefined)
 			this.design.fontDisplay = state.design.fontDisplay;
