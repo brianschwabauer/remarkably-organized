@@ -48,7 +48,7 @@
 				class="day"
 				class:first-row={day < 14}
 				class:last-col={day % 14 === 13}
-				class:second-week={day % 14 === 7}>
+				class:second-week={day % 14 === 6}>
 				<div class="date">
 					{@html formatToString(date.getUTCDate(), { type: 'ordinal', html: true })}
 				</div>
@@ -91,7 +91,7 @@
 	.year-by-week {
 		display: grid;
 		grid-template-columns: repeat(14, 1fr);
-		padding: 0 2rem 2rem;
+		padding: 0 64px 64px;
 		height: 100%;
 		.weekday {
 			display: flex;
@@ -107,22 +107,23 @@
 			font-weight: var(--font-weight-light);
 			align-items: center;
 			justify-content: center;
-			border-bottom: solid 1px var(--outline);
-			border-left: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
+			border-left: 1px dotted var(--outline-thin);
 			line-height: 1;
-			gap: 0.1rem 0;
+			gap: 3.2px 0;
 
 			&.last-col {
-				border-right: solid 1px var(--outline);
+				border-right: 1px dotted var(--outline-thin);
 			}
-			&:last-child {
-				border-right: solid 1px var(--outline);
+			&:last-child:not(.last-col) {
+				border-right: 1px dotted var(--outline-thin);
+                width: calc(100% + 1px);
 			}
 			&.first-row {
-				border-top: solid 1px var(--outline);
+				border-top: 1px dotted var(--outline-thin);
 			}
 			&.second-week {
-				border-left: solid 2px var(--outline-high);
+				border-right: 1px dotted var(--outline-thin);
 			}
 
 			.month {
@@ -134,11 +135,11 @@
 				font-size: 1em;
 				font-weight: var(--font-weight-normal);
 				opacity: 0.9;
-				line-height: 0.7rem;
+				line-height: 22.4px;
 				:global(.ordinal) {
 					font-size: 0.45em;
 					vertical-align: super;
-					margin-left: 0.05rem;
+					margin-left: 1.6px;
 				}
 			}
 		}
@@ -149,7 +150,7 @@
 		grid-auto-flow: column;
 		grid-template-columns: repeat(12, 1fr);
 		grid-template-rows: repeat(32, 1fr);
-		padding: 0 2rem 2rem;
+		padding: 0 64px 64px;
 		height: 100%;
 		.month {
 			display: flex;
@@ -159,18 +160,18 @@
 			font-weight: var(--font-weight-bold);
 			opacity: 0.65;
 			grid-row: 1;
-			border-bottom: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
 		}
 		.day {
 			display: flex;
 			font-weight: var(--font-weight-light);
 			align-items: center;
 			justify-content: center;
-			border-left: solid 1px var(--outline);
-			border-right: solid 1px var(--outline);
-			border-bottom: solid 1px var(--outline);
+			border-left: 1px dotted var(--outline-thin);
+			border-right: 1px dotted var(--outline-thin);
+			border-bottom: 1px dotted var(--outline-thin);
 			line-height: 1;
-			gap: 0 0.2rem;
+			gap: 0 6.4px;
 
 			&.first-row {
 				grid-row: 2;

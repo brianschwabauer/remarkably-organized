@@ -126,13 +126,14 @@ export class PlannerSettings {
 
 	/** Settings for changing the overall design of the planner */
 	readonly design = new (class DesignSettings {
-		aspectRatio = $state(0.75);
-		width = $state(702);
+		width = $state(1620);
+        height = $state(2160);
 		font = $state('Roboto');
 		fontDisplay = $state('Bebas Neue');
 		colorText = $state('#424242');
 		colorLines = $state('#e2e2e2');
 		colorDots = $state('#454545');
+		twentyFourHourFormat = $state(false);
 	})();
 
 	/** Settings for changing the dates of the planner (like start & end dates) */
@@ -152,7 +153,7 @@ export class PlannerSettings {
 	readonly sideNav = new (class SideNavSettings {
 		disable = $state(false);
 		showCollectionLinks = $state(true);
-		width = $state(52);
+		width = $state(112);
 		leftSide = $state(true);
 		font = $state('Bebas Neue');
 	})();
@@ -161,7 +162,7 @@ export class PlannerSettings {
 	readonly topNav = new (class TopNavSettings {
 		disable = $state(false);
 		showCollectionLinks = $state(true);
-		height = $state(45);
+		height = $state(90);
 		font = $state('Bebas Neue');
 	})();
 
@@ -195,6 +196,7 @@ export class PlannerSettings {
 	readonly monthPage = new (class MonthPageSettings {
 		disable = $state(false);
 		template = $state('calendar-month-with-notes' as PageTemplate);
+		noteTemplate = $state('dotted' as PageTemplate);
 		notePagesTemplate = $state('dotted' as PageTemplate);
 		notePagesAmount = $state(2);
 	})();
@@ -203,6 +205,9 @@ export class PlannerSettings {
 	readonly weekPage = new (class WeekPageSettings {
 		disable = $state(false);
 		template = $state('agenda-week' as PageTemplate);
+		agendaStart = $state(0);
+		agendaEnd = $state(24);
+		noteTemplate = $state('dotted' as PageTemplate);
 		notePagesTemplate = $state('dotted' as PageTemplate);
 		notePagesAmount = $state(0);
 		useWeekSinceYear = $state(true);
@@ -488,13 +493,14 @@ export class PlannerSettings {
 	private serialize() {
 		return {
 			design: {
-				aspectRatio: this.design.aspectRatio,
+				height: this.design.height,
 				width: this.design.width,
 				font: this.design.font,
 				fontDisplay: this.design.fontDisplay,
 				colorText: this.design.colorText,
 				colorLines: this.design.colorLines,
 				colorDots: this.design.colorDots,
+				twentyFourHourFormat: this.design.twentyFourHourFormat,
 			},
 			date: {
 				timezoneOffset: this.date.timezoneOffset,
@@ -537,11 +543,15 @@ export class PlannerSettings {
 			monthPage: {
 				disable: this.monthPage.disable,
 				template: this.monthPage.template,
+				noteTemplate: this.monthPage.noteTemplate,
 				notePagesTemplate: this.monthPage.notePagesTemplate,
 				notePagesAmount: this.monthPage.notePagesAmount,
 			},
 			weekPage: {
 				disable: this.weekPage.disable,
+				agendaStart: this.weekPage.agendaStart,
+				agendaEnd: this.weekPage.agendaEnd,
+				noteTemplate: this.weekPage.noteTemplate,
 				notePagesTemplate: this.weekPage.notePagesTemplate,
 				notePagesAmount: this.weekPage.notePagesAmount,
 				useWeekSinceYear: this.weekPage.useWeekSinceYear,
@@ -575,9 +585,8 @@ export class PlannerSettings {
 		state: DeepPartial<ReturnType<PlannerSettings['serialize']>> | undefined = undefined,
 	) {
 		// Design Settings
-		if (state?.design?.aspectRatio !== undefined)
-			this.design.aspectRatio = state.design.aspectRatio;
 		if (state?.design?.width !== undefined) this.design.width = state.design.width;
+		if (state?.design?.height !== undefined) this.design.height = state.design.height;
 		if (state?.design?.font !== undefined) this.design.font = state.design.font;
 		if (state?.design?.fontDisplay !== undefined)
 			this.design.fontDisplay = state.design.fontDisplay;
@@ -587,6 +596,8 @@ export class PlannerSettings {
 			this.design.colorLines = state.design.colorLines;
 		if (state?.design?.colorDots !== undefined)
 			this.design.colorDots = state.design.colorDots;
+		if (state?.design?.twentyFourHourFormat !== undefined)
+			this.design.twentyFourHourFormat = state.design.twentyFourHourFormat;
 
 		// Date Settings
 		if (state?.date?.timezoneOffset !== undefined)
@@ -652,6 +663,8 @@ export class PlannerSettings {
 		// Month Page Settings
 		if (state?.monthPage?.disable !== undefined)
 			this.monthPage.disable = state.monthPage.disable;
+		if (state?.monthPage?.noteTemplate !== undefined)
+			this.monthPage.noteTemplate = state.monthPage.noteTemplate;
 		if (state?.monthPage?.notePagesTemplate !== undefined)
 			this.monthPage.notePagesTemplate = state.monthPage.notePagesTemplate;
 		if (state?.monthPage?.notePagesAmount !== undefined)
@@ -664,6 +677,12 @@ export class PlannerSettings {
 			this.weekPage.disable = state.weekPage.disable;
 		if (state?.weekPage?.notePagesTemplate !== undefined)
 			this.weekPage.notePagesTemplate = state.weekPage.notePagesTemplate;
+		if (state?.weekPage?.noteTemplate !== undefined)
+			this.weekPage.noteTemplate = state.weekPage.noteTemplate;
+		if (state?.weekPage?.agendaStart !== undefined)
+			this.weekPage.agendaStart = state.weekPage.agendaStart;
+		if (state?.weekPage?.agendaEnd !== undefined)
+			this.weekPage.agendaEnd = state.weekPage.agendaEnd;
 		if (state?.weekPage?.notePagesAmount !== undefined)
 			this.weekPage.notePagesAmount = state.weekPage.notePagesAmount;
 		if (state?.weekPage?.useWeekSinceYear !== undefined)

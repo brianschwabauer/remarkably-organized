@@ -27,7 +27,7 @@
 			<h1
 				class="title"
 				style:font-family="'{settings.coverPage.font}'"
-				style:font-size="{(getFontInfo(settings.coverPage.font)?.size || 1) * 5}rem"
+				style:font-size="{(getFontInfo(settings.coverPage.font)?.size || 32) * 5}px"
 				style:font-weight={getFontInfo(settings.coverPage.font)?.boldWeight || 400}>
 				{settings.coverPage.title}
 			</h1>
@@ -35,7 +35,7 @@
 			<h1
 				class="multi-year"
 				style:font-family="'{settings.coverPage.font}'"
-				style:font-size="{(getFontInfo(settings.coverPage.font)?.size || 1) * 7}rem"
+				style:font-size="{(getFontInfo(settings.coverPage.font)?.size || 32) * 7}px"
 				style:font-weight={getFontInfo(settings.coverPage.font)?.boldWeight || 400}>
 				<div class="start">
 					<small>
@@ -60,7 +60,7 @@
 		{:else}
 			<h1
 				style:font-family="'{settings.coverPage.font}'"
-				style:font-size="{(getFontInfo(settings.coverPage.font)?.size || 1) * 12}rem"
+				style:font-size="{(getFontInfo(settings.coverPage.font)?.size || 32) * 12}px"
 				style:font-weight={getFontInfo(settings.coverPage.font)?.boldWeight || 400}>
 				{settings.years[0].year}
 			</h1>
@@ -139,7 +139,7 @@
 		flex-direction: column;
 		justify-content: center;
 		width: 100%;
-		padding: 0 0 2rem 0;
+		padding: 0 0 64px 0;
 	}
 	article {
 		display: flex;
@@ -165,15 +165,15 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.25rem;
+		gap: 8px;
 		a {
 			display: flex;
-			padding: 0.5rem 0.75rem;
+			padding: 16px 24px;
 			border-radius: 10px;
 			background-color: #eee;
 			color: #333;
 			text-decoration: none;
-			gap: 0.05rem;
+			gap: 1.6px;
 			small {
 				color: currentColor;
 			}
@@ -183,17 +183,17 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin: 2rem auto 0;
+		margin: 64px auto 0;
 		flex-wrap: wrap;
 		max-width: 80%;
 		a {
 			display: flex;
 			border-radius: 10px;
 			text-decoration: none;
-			gap: 0 0.05rem;
-			padding: 1rem 0.75rem;
+			gap: 0 1.6px;
+			padding: 32px 24px;
 			font-weight: var(--font-weight-bold);
-			margin: -0.5rem 0;
+			margin: -16px 0;
 			font-size: 1.5em;
 		}
 	}
@@ -201,16 +201,16 @@
 		line-height: 100%;
 		text-align: center;
 		margin: 0;
-		padding: 0 2rem;
+		padding: 0 64px;
 		text-wrap: balance;
 		&.multi-year {
 			display: flex;
 			align-items: end;
-			margin-bottom: 0.5rem;
+			margin-bottom: 16px;
 			justify-content: center;
 			.separator {
-				font-size: 5rem;
-				margin: 0 0.5rem;
+				font-size: 160px;
+				margin: 0 16px;
 			}
 			.start,
 			.end {
@@ -229,7 +229,7 @@
 		align-items: center;
 		justify-content: center;
 		flex-direction: column;
-		gap: 0.25rem;
+		gap: 8px;
 		font-size: 1.4em;
 		small {
 			opacity: 0.8;

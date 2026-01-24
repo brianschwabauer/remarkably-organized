@@ -1,12 +1,19 @@
-<div class="day">
+<script lang="ts">
+	let {
+		twentyFourHourFormat = false,
+    } = $props();
+</script>
+
+<div class="day" class:twenty-four-hour-format={twentyFourHourFormat} >
 	{#each new Array(24) as _, i (i)}
 		<div class="hour-label">
-			{#if i > 0}
-				{i === 12 ? 12 : i % 12}
-				<small>{i < 12 ? 'AM' : 'PM'}</small>
+			{#if twentyFourHourFormat}
+				{i}
 			{:else}
-				12
-				<small>AM</small>
+				{#if i !== 24}
+					{i === 12 ? 12 : i % 12}
+					<small>{i < 12 ? 'AM' : 'PM'}</small>
+				{/if}
 			{/if}
 		</div>
 	{/each}
@@ -18,17 +25,20 @@
 <style lang="scss">
 	.day {
 		display: grid;
-		grid-template-columns: 2.5rem 1fr;
+		grid-template-columns: 80px 1fr;
+		&.twenty-four-hour-format {
+			grid-template-columns: 64px 1fr;
+		}
 		grid-template-rows: repeat(24, 1fr);
 		width: 100%;
 		height: 100%;
 		justify-items: stretch;
 		align-items: stretch;
 		grid-auto-flow: column;
-		padding: 1rem 1rem 0 0;
+		padding: 32px 32px 0 0;
 	}
 	.hour {
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 	}
 	.hour-label {
 		text-align: center;
@@ -36,7 +46,7 @@
 		font-weight: var(--font-weight-light);
 		font-size: 0.7em;
 		color: var(--text-low);
-		margin-top: -0.5rem;
+		margin-top: -16px;
 		small {
 			color: currentColor;
 			font-size: 0.6em;

@@ -35,8 +35,8 @@
 						<a
 							href="#{collection.id}-{i + 1 + indexPage * total}"
 							class="collection-item">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20">
-								<text y="12" font-size="var(--font-size)">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40">
+								<text y="24" font-size="var(--font-size)">
 									{i + 1 + indexPage * total}&#41;
 								</text>
 							</svg>
@@ -99,23 +99,23 @@
 	.collection-index {
 		display: grid;
 		grid-auto-flow: column;
-		grid-template-rows: repeat(var(--rows), minmax(1.5rem, 1fr));
-		grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-		grid-gap: 0 1rem;
+		grid-template-rows: repeat(var(--rows), minmax(48px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		grid-gap: 0 32px;
 		flex: 1;
 		width: 100%;
 		height: 100%;
-		padding: 0rem 2rem 1rem;
+		padding: 0px 64px 32px;
 		font-weight: var(--font-weight-light);
 		.collection-item {
 			color: var(--text);
-			border-bottom: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
 			display: flex;
 			align-items: end;
 			svg {
 				height: 70%;
-				max-height: 1.5rem;
-				min-height: 0.9rem;
+				max-height: 48px;
+				min-height: 28.8px;
 			}
 		}
 	}

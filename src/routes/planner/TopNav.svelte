@@ -54,8 +54,8 @@
 
 	const font = $derived(settings.topNav.font);
 	const homeIconAdjustments = new Map([
-		['Abril Fatface', '-.25rem'],
-		['Bebas Neue', '-.4rem'],
+		['Abril Fatface', '-8px'],
+		['Bebas Neue', '-12.8px'],
 		['Acme', '-.15em'],
 		['Anton', '-.13em'],
 		['Indie Flower', '-.3em'],
@@ -68,34 +68,34 @@
 		['Poppins', '-.16em'],
 		['Rancho', '-.12em'],
 		['Roboto', '-.16em'],
-		['Roboto Condensed', '-.14rem'],
+		['Roboto Condensed', '-4.48px'],
 		['Roboto Slab', '-.1em'],
 		['Satisfy', '-.27em'],
 		['Shadows Into Light Two', '-.15em'],
 	]);
 	const navHeightAdjustments = new Map([
-		['Abril Fatface', '-.35rem'],
-		['Acme', '-.25rem'],
-		['Anton', '-.15rem'],
-		['Caveat', '-.25rem'],
-		['Caveat Brush', '-.25rem'],
-		['Dancing Script', '-.25rem'],
-		['DM Serif Display', '-.25rem'],
-		['Lobster', '-.15rem'],
-		['Pacifico', '-.2rem'],
-		['Permanent Marker', '-.4rem'],
-		['Playfair Display', '-.25rem'],
-		['PT Serif', '-.2rem'],
-		['Roboto', '-.15rem'],
-		['Roboto Condensed', '-.25rem'],
-		['Roboto Slab', '-.15rem'],
+		['Abril Fatface', '-11.20px'],
+		['Acme', '-8px'],
+		['Anton', '-4.8px'],
+		['Caveat', '-8px'],
+		['Caveat Brush', '-8px'],
+		['Dancing Script', '-8px'],
+		['DM Serif Display', '-8px'],
+		['Lobster', '-4.80px'],
+		['Pacifico', '-6.4px'],
+		['Permanent Marker', '-12.8px'],
+		['Playfair Display', '-8px'],
+		['PT Serif', '-6.4px'],
+		['Roboto', '-4.80px'],
+		['Roboto Condensed', '-8px'],
+		['Roboto Slab', '-4.80px'],
 	]);
 </script>
 
 {#if !settings.topNav.disable}
 	<nav
 		style:font-family="'{font}'"
-		style:font-size="{getFontInfo(font)?.size || 1}rem"
+		style:font-size="{(getFontInfo(font)?.size || 32)}px"
 		style:height={navHeightAdjustments.get(font)
 			? `calc(var(--topnav-height) + ${navHeightAdjustments.get(font)})`
 			: ''}>
@@ -103,8 +103,8 @@
 			<li>
 				<a href="#home" class="home">
 					<HomeIcon
-						width="1.35rem"
-						height="1.35rem"
+						width="43.2px"
+						height="43.2px"
 						style={homeIconAdjustments.get(font)
 							? `margin-top: ${homeIconAdjustments.get(font)}`
 							: null} />
@@ -223,13 +223,13 @@
 					font-size: 0.85em;
 				}
 				&:last-child {
-					padding-right: 0.75rem;
+					padding-right: 24px;
 				}
 			}
 			a {
 				font-size: 1em;
 				color: var(--text-low);
-				padding: 0 0.25rem;
+				padding: 0 8px;
 				line-height: 1;
 				:global(svg) {
 					font-size: 0.85em;
@@ -261,7 +261,7 @@
 				}
 				&:first-child {
 					a {
-						padding-left: 1rem;
+						padding-left: 32px;
 					}
 				}
 				&:last-child {
@@ -274,7 +274,7 @@
 			a {
 				font-size: 1em;
 				color: var(--text);
-				padding: 0 0.35rem;
+				padding: 0 11.2px;
 				line-height: 1;
 				&.home {
 					display: flex;

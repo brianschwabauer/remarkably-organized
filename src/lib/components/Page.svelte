@@ -61,10 +61,17 @@
 			)}
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			{settings} />
-	{:else if display === 'agenda-week'}
-		<AgendaWeek {timeframe} startWeekOnSunday={settings.date.startWeekOnSunday} />
+	{:else if display === 'agenda-week' || display === 'agenda-week-with-notes'}
+		<AgendaWeek
+			{timeframe}
+			startWeekOnSunday={settings.date.startWeekOnSunday}
+			twentyFourHourFormat={settings.design.twentyFourHourFormat}
+			showNotes={display === 'agenda-week-with-notes'}
+			noteTemplate={settings.weekPage.noteTemplate}
+			agendaStart={settings.weekPage.agendaStart}
+			agendaEnd={settings.weekPage.agendaEnd} />
 	{:else if display === 'agenda-day'}
-		<AgendaDay />
+		<AgendaDay twentyFourHourFormat={settings.design.twentyFourHourFormat} />
 	{:else if display === 'notes-quarter'}
 		<NotesQuarter
 			months={settings.months.filter(
@@ -78,7 +85,8 @@
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			showWeekLinks={!settings.weekPage.disable}
 			useWeekSinceYear={settings.weekPage.useWeekSinceYear}
-			showNotes={display === 'calendar-month-with-notes'} />
+			showNotes={display === 'calendar-month-with-notes'}
+			noteTemplate={settings.monthPage.noteTemplate} />
 	{:else if display === 'notes-week'}
 		<NotesWeek
 			{timeframe}
@@ -95,7 +103,7 @@
 			startWeekOnSunday={settings.date.startWeekOnSunday}
 			display="rows" />
 	{:else if display === 'notes-day'}
-		<NotesDay />
+		<NotesDay twentyFourHourFormat={settings.design.twentyFourHourFormat} />
 	{:else if display === 'habit-year-by-week'}
 		<HabitsYear
 			{timeframe}
@@ -127,25 +135,25 @@
 		position: relative;
 
 		&:not(.lined) {
-			padding-top: 0.5rem;
+			padding-top: 16px;
 		}
 		&.dotted {
-			height: calc(100% - 1rem);
+			height: calc(100% - 32px);
 		}
 		&.grid {
-			height: calc(100% - 1rem);
+			height: calc(100% - 32px);
 		}
 		&.lined {
-			padding: 0 2rem 1rem;
+			padding: 0 64px 32px;
 		}
 		&.numbered {
-			padding: 0 2rem 1rem;
+			padding: 0 64px 32px;
 		}
 		&.todo {
-			padding: 0 2rem 1rem;
+			padding: 0 64px 32px;
 		}
 		&.agenda {
-			padding: 0 0 1rem;
+			padding: 0 0 32px;
 		}
 	}
 </style>

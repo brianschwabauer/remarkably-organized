@@ -23,6 +23,9 @@
 		{ name: 'Dotted Grid - Small', value: 'dotted-small' },
 		{ name: 'Dotted Grid - Medium', value: 'dotted' },
 		{ name: 'Dotted Grid - Large', value: 'dotted-large' },
+		{ name: 'Thinly Dotted Grid - Small', value: 'dotted-thin-small' },
+		{ name: 'Thinly Dotted Grid - Medium', value: 'dotted-thin' },
+		{ name: 'Thinly Dotted Grid - Large', value: 'dotted-thin-large' },
 		{ name: 'Grid - Small', value: 'grid-small' },
 		{ name: 'Grid - Medium', value: 'grid' },
 		{ name: 'Grid - Large', value: 'grid-large' },
@@ -40,6 +43,7 @@
 		{ name: 'Calendar - With Notes', value: 'calendar-month-with-notes' },
 		{ name: 'Agenda - Daily', value: 'agenda-day' },
 		{ name: 'Agenda - Weekly', value: 'agenda-week' },
+		{ name: 'Agenda - Weekly - With Notes', value: 'agenda-week-with-notes' },
 		{ name: 'Notes - Yearly', value: 'notes-year' },
 		{ name: 'Notes - Quarterly', value: 'notes-quarter' },
 		{ name: 'Notes - Weekly', value: 'notes-week' },
@@ -87,11 +91,33 @@
 		});
 	}
 
+	const gridTemplates = pageTemplates.filter((t) => {
+		return [
+			'blank',
+			'grid',
+			'grid-small',
+			'grid-large',
+			'dotted',
+			'dotted-small',
+			'dotted-large',
+			// The lined styles have hard-coded line counts, so they
+			// don’t work well on half pages currently:
+			// 'lined',
+			// 'lined-small',
+			// 'lined-large',
+			// 'numbered',
+			// 'numbered-small',
+			// 'numbered-large',
+			// 'todo',
+			// 'todo-small',
+			// 'todo-large',
+		].includes(t.value);
+	});
+
 	let customTimeframe = $state(false);
 	let showHelp = $state(page.url.searchParams.get('help') !== '0');
 	let showMenu = $state(true);
 	let showAdvancedSettings = $state(false);
-	let enableHighResolution = $state(page.url.searchParams.has('highres'));
 	let loadPages = $state(
 		page.url.searchParams.get('help') === '0' &&
 			(browser || page.url.searchParams.get('load') === '1'),
@@ -108,17 +134,6 @@
 			replaceState(url, {});
 		}
 		settingsUrlInitialized = true;
-	});
-	$effect(() => {
-		const url = new URL(document.location.href);
-		if (enableHighResolution && !url.searchParams.has('highres')) {
-			url.searchParams.set('highres', '');
-			replaceState(url, {});
-		}
-		if (!enableHighResolution && url.searchParams.has('highres')) {
-			url.searchParams.delete('highres');
-			replaceState(url, {});
-		}
 	});
 
 	const debounces = new Map<string, number>();
@@ -194,9 +209,10 @@
 			element.id = 'page-resolution-style';
 			document.head.appendChild(element);
 		}
-		element.innerHTML = `@page {${
-			enableHighResolution ? 'size: 1404px 1872px;' : 'size: 702px 936px;'
-		}margin: 0;}`;
+		element.innerHTML = `@page {
+            size: ${settings.design.width}px ${settings.design.height}px;
+            margin: 0;
+        }`;
 	});
 </script>
 
@@ -262,13 +278,6 @@
 					bind:checked={settings.date.startWeekOnSunday}
 					id="startWeekOnSunday" />
 				<label for="startWeekOnSunday">Start Week on Sunday</label>
-			</div>
-			<div class="checkbox">
-				<input
-					type="checkbox"
-					bind:checked={enableHighResolution}
-					id="enableHighResolution" />
-				<label for="enableHighResolution">Print in high resolution (bigger file)</label>
 			</div>
 
 			{#if showAdvancedSettings}
@@ -412,6 +421,16 @@
 							{/each}
 						</select>
 					</fieldset>
+					{#if settings.monthPage.template === 'calendar-month-with-notes'}
+						<fieldset>
+							<label for="monthNoteTemplate">Notes Template</label>
+							<select id="monthNoteTemplate" bind:value={settings.monthPage.noteTemplate}>
+								{#each gridTemplates as template (template.value)}
+									<option value={template.value}>{template.name}</option>
+								{/each}
+							</select>
+						</fieldset>
+					{/if}
 					<fieldset>
 						<label for="monthNotePagesAmount">Additional Note Pages</label>
 						<input
@@ -453,6 +472,36 @@
 							{/each}
 						</select>
 					</fieldset>
+					{#if settings.weekPage.template === 'agenda-week' || settings.weekPage.template === 'agenda-week-with-notes'}
+						<fieldset>
+							<label for="agendaWeekStart">Agenda from</label>
+							<input
+								type="number"
+								id="agendaWeekStart"
+								min="0"
+								max={settings.weekPage.agendaEnd}
+								step="1"
+								bind:value={settings.weekPage.agendaStart} />
+							<label for="agendaWeekEnd">to</label>
+							<input
+								type="number"
+								id="agendaWeekEnd"
+								min={settings.weekPage.agendaStart}
+								max="24"
+								step="1"
+								bind:value={settings.weekPage.agendaEnd} />
+						</fieldset>
+					{/if}
+					{#if settings.weekPage.template === 'agenda-week-with-notes'}
+						<fieldset>
+							<label for="weekNoteTemplate">Notes Template</label>
+							<select id="weekNoteTemplate" bind:value={settings.weekPage.noteTemplate}>
+								{#each gridTemplates as template (template.value)}
+									<option value={template.value}>{template.name}</option>
+								{/each}
+							</select>
+						</fieldset>
+					{/if}
 					<fieldset>
 						<label for="weekNotePagesAmount">Additional Note Pages</label>
 						<input
@@ -558,6 +607,13 @@
 				{/if}
 
 				<h3>Design</h3>
+				<div class="checkbox">
+					<input
+						type="checkbox"
+						id="twentyFourHourFormat"
+						bind:checked={settings.design.twentyFourHourFormat} />
+					<label for="twentyFourHourFormat">Use 24-hour format</label>
+				</div>
 				<fieldset>
 					<label for="designFont">Font</label>
 					<select id="designFont" bind:value={settings.design.font}>
@@ -806,22 +862,21 @@
 </button>
 <Toast />
 
-<main
-	style:--doc-width="{702}px"
-	style:--doc-height="{702 * (1 / (settings.design.aspectRatio || 1))}px"
+	<main
+	style:--doc-width="{settings.design.width}px"
+	style:--doc-height="{settings.design.height}px"
 	style:--sidenav-width="{settings.sideNav.disable ? 0 : settings.sideNav.width}px"
 	style:--topnav-height="{settings.topNav.disable ? 0 : settings.topNav.height}px"
 	style:--font="'{font.name}'"
-	style:--font-size="{font.size}rem"
+	style:--font-size="{font.size}px"
 	style:--font-weight-bold={font.boldWeight}
 	style:--font-weight-normal={font.normalWeight}
 	style:--font-weight-light={font.lightWeight}
 	style:--text={settings.design.colorText}
 	style:--outline={settings.design.colorLines}
 	style:--dots-color={settings.design.colorDots}
-	style:font-size="{font.size}rem"
-	class:side-nav-right={!settings.sideNav.leftSide}
-	class:high-res={enableHighResolution}>
+	style:font-size="{font.size}px"
+	class:side-nav-right={!settings.sideNav.leftSide}>
 	<div id="home"></div>
 	{#if !loadPages}
 		<article
@@ -891,15 +946,6 @@
 		height: var(--doc-height);
 		content-visibility: auto;
 		contain-intrinsic-size: 1px var(--doc-height);
-	}
-	@media print {
-		:global(main.high-res > article) {
-			transform: scale(2);
-			transform-origin: top left;
-		}
-		:global(main.high-res > article:not(:nth-child(2))) {
-			margin-top: calc(var(--doc-height) * 2);
-		}
 	}
 
 	.menu-trigger {

@@ -50,17 +50,17 @@
 		flex: 1;
 		width: 100%;
 		height: 100%;
-		padding: 0 2rem 2rem;
+		padding: 0 64px 64px;
 		h2 {
 			text-align: center;
 			font-size: 1em;
-			padding: 0.5rem 0 0.5rem;
+			padding: 16px 0 16px;
 			font-weight: var(--font-weight-light);
 		}
 	}
 	.month {
-		border-left: solid 1px var(--outline);
-		border-bottom: solid 1px var(--outline);
+		border-left: 1px dotted var(--outline-thin);
+		border-bottom: 1px dotted var(--outline-thin);
 		&:nth-child(3n + 1) {
 			border-left: none;
 		}

@@ -5,8 +5,6 @@
 		display = 'dotted' as Collection['type'],
 		columns = undefined as number | undefined,
 		lines = undefined as number | undefined,
-		majorSize = 10,
-		minorSize = 5,
 		aspectRatio = 1.5,
 	} = $props();
 
@@ -33,16 +31,11 @@
 </script>
 
 {#if display.startsWith('dotted')}
-	<div
-		class="dots"
-		style:--dot-distance={size === 'small'
-			? '20px'
-			: size === 'medium'
-				? '24px'
-				: '30px'}>
-		<div class="dots-small"></div>
-		<div class="dots-medium"></div>
-		<div class="dots-large"></div>
+	<div class="dots">
+		<div
+            class="dots-{size}"
+            class:thin={display.startsWith('dotted-thin')}
+        ></div>
 	</div>
 {/if}
 
@@ -52,12 +45,7 @@
 			<div
 				class="line"
 				class:last-col={i % cols === cols - 1}
-				class:major-col={(i % cols) % majorSize === 0}
-				class:major-row={i % (cols * majorSize) < cols}
-				class:minor-col={(i % cols) % minorSize === 0}
-				class:minor-row={i % (cols * minorSize) < cols}
-				class:wrap-major={cols % majorSize === 0}
-				class:wrap-minor={cols % minorSize === 0}>
+            >
 			</div>
 		{/each}
 	</div>
@@ -82,107 +70,60 @@
 		display: grid;
 		height: 100%;
 		width: 100%;
-		padding: 0 1rem;
-		--dot-position: 8px;
-		--dot-distance: 24px;
-		--dot-large-size: 1px;
-		--dot-medium-size: 1px;
-		--dot-small-size: 1px;
-		--dot-large-color: rgba(0, 0, 0, 0.35);
-		--dot-medium-color: rgba(0, 0, 0, 0.35);
-		--dot-small-color: var(--dots-color, rgba(0, 0, 0, 0.9));
-		@supports (color: oklch(from var(--dots-color) calc(l - 0.15) c h)) {
-			--dot-small-color: oklch(
-				from var(--dots-color) min(0.9, max(0, calc(l + 0.25))) c h
-			);
-			--dot-medium-color: oklch(
-				from var(--dots-color) min(0.8, max(0, calc(l - 0.03))) c h
-			);
-			--dot-large-color: oklch(
-				from var(--dots-color) min(0.75, max(0, calc(l - 0.2))) c h
-			);
-		}
+		padding: 0 32px;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
 		.dots-small {
 			grid-column: 1 / 1;
 			grid-row: 1 / 1;
-			background-image: radial-gradient(
-				circle at 1px 1px,
-				var(--dot-small-color) var(--dot-small-size),
-				transparent var(--dot-small-size)
-			);
-			background-position: var(--dot-position) 0px;
-			background-size: var(--dot-distance) var(--dot-distance);
+            background-image: url('/dots-small.png');
+			background-position: 20px 0px;
+            background-size: 40px 40px;
 			height: 100%;
 			width: 100%;
 		}
+        .dots-small.thin {
+            background-image: url('/dots-thin-small.png');
+        }
 		.dots-medium {
 			grid-column: 1 / 1;
 			grid-row: 1 / 1;
-			background-image: radial-gradient(
-				circle at 1px 1px,
-				var(--dot-medium-color) var(--dot-medium-size),
-				transparent var(--dot-large-size)
-			);
-			background-position: var(--dot-position) 0px;
-			background-size: calc(var(--dot-distance) * 5) calc(var(--dot-distance) * 5);
+            background-image: url('/dots-medium.png');
+			background-position: 24px 0px;
+            background-size: 48px 48px;
 			height: 100%;
 			width: 100%;
 		}
+        .dots-medium.thin {
+            background-image: url('/dots-thin-medium.png');
+        }
 		.dots-large {
 			grid-column: 1 / 1;
 			grid-row: 1 / 1;
-			background-image: radial-gradient(
-				circle at 1px 1px,
-				var(--dot-large-color) var(--dot-large-size),
-				transparent var(--dot-large-size)
-			);
-			background-position: var(--dot-position) 0px;
-			background-size: calc(var(--dot-distance) * 10) calc(var(--dot-distance) * 10);
+            background-image: url('/dots-large.png');
+			background-position: 30px 0px;
+            background-size: 60px 60px;
 			height: 100%;
 			width: 100%;
 		}
+        .dots-large.thin {
+            background-image: url('/dots-thin-large.png');
+        }
 	}
 	.grid {
 		width: 100%;
 		display: grid;
 		grid-template-columns: repeat(var(--cols), 1fr);
 		padding: 0 calc(100% / var(--cols));
-		--line-size: 1px;
-		--minor-line-size: 1px;
-		--major-line-size: 1px;
-		--line-color: var(--outline);
-		--minor-line-color: rgba(0, 0, 0, 0.08);
-		--major-line-color: rgba(0, 0, 0, 0.15);
-		@supports (color: oklch(from var(--outline) calc(l - 0.15) c h)) {
-			--minor-line-color: oklch(from var(--outline) max(0, calc(l - 0.04)) c h);
-			--major-line-color: oklch(from var(--outline) max(0, calc(l - 0.1)) c h);
-		}
 		.line {
 			width: 100%;
 			aspect-ratio: 1;
 			position: relative;
-			border-left: solid var(--line-size) var(--line-color);
-			border-top: solid var(--line-size) var(--line-color);
+			border-left: 1px dotted var(--outline-thin);
+			border-top: 1px dotted var(--outline-thin);
 			&.last-col {
-				border-right: solid var(--line-size) var(--line-color);
-				&.wrap-minor {
-					border-right: solid var(--minor-line-size) var(--minor-line-color);
-				}
-				&.wrap-major {
-					border-right: solid var(--major-line-size) var(--major-line-color);
-				}
-			}
-			&.minor-col {
-				border-left: solid var(--minor-line-size) var(--minor-line-color);
-			}
-			&.minor-row {
-				border-top: solid var(--minor-line-size) var(--minor-line-color);
-			}
-			&.major-col {
-				border-left: solid var(--major-line-size) var(--major-line-color);
-			}
-			&.major-row {
-				border-top: solid var(--major-line-size) var(--major-line-color);
+				border-right:1px dotted var(--outline-thin);
+                width: calc(100% + 1px);
 			}
 		}
 	}
@@ -197,17 +138,17 @@
 		font-weight: var(--font-weight-light);
 		height: 100%;
 		padding: 0 0 calc(100% / var(--lines));
-		gap: 0 1rem;
+		gap: 0 32px;
 		.line {
 			color: var(--text);
-			border-bottom: solid 1px var(--outline);
+			border-bottom: 1px dotted var(--outline-thin);
 			display: flex;
 			align-items: end;
 			font-size: 0.75em;
 			align-items: center;
 			&.todo {
 				font-size: 1.05em;
-				line-height: 0.75rem;
+				line-height: 24px;
 			}
 		}
 	}

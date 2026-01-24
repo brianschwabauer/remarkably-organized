@@ -13,7 +13,7 @@
 		tabs={settings.years.length > 1 ? 'years' : 'none'}
 		timeframe={year} />
 	<h1>{year.year}</h1>
-	<Page {settings} display="calendar-year" timeframe={year} padding="0 2rem" />
+	<Page {settings} display="calendar-year" timeframe={year} padding="0 64px" />
 </article>
 
 {#if settings.yearPage.notePagesAmount > 0}
@@ -48,7 +48,7 @@
 	}
 
 	h1 {
-		padding: 1.5rem 0 1rem;
+		padding: 48px 0 32px;
 		font-size: 3.5em;
 	}
 </style>

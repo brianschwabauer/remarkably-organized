@@ -39,12 +39,12 @@
 		align-items: center;
 		width: 100%;
 		height: 100%;
-		padding: 0 3rem 0;
+		padding: 0 96px 0;
 		h2 {
 			text-align: center;
 			font-size: 1em;
 			font-weight: var(--font-weight-light);
-			padding: 0.5rem 0;
+			padding: 16px 0;
 		}
 	}
 	.month {
@@ -53,6 +53,6 @@
 		align-items: start;
 		justify-content: center;
 		width: 100%;
-		border-top: solid 1px var(--outline);
+		border-top: 1px dotted var(--outline-thin);
 	}
 </style>

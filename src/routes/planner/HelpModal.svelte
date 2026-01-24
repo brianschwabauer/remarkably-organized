@@ -54,7 +54,7 @@
 		z-index: 100;
 		.help {
 			background-color: white;
-			padding: 2rem 2rem 1rem;
+			padding: 64px 64px 32px;
 			border-radius: 30px;
 			max-width: min(100vw, 550px);
 			max-height: 90vh;
@@ -71,22 +71,22 @@
 				margin-bottom: 30px;
 			}
 			h2 {
-				margin: 0 0 1rem;
+				margin: 0 0 32px;
 				font-size: 2em;
 			}
 			p {
-				margin: 0.5rem 0;
+				margin: 16px 0;
 			}
 			.actions {
 				position: sticky;
-				bottom: -1rem;
+				bottom: -32px;
 				background-color: white;
-				margin-top: 1rem;
-				padding: 1rem 0;
+				margin-top: 32px;
+				padding: 32px 0;
 			}
 			button {
 				width: 100%;
-				padding: 1rem;
+				padding: 32px;
 				font-size: 1.5em;
 				background-color: #333333;
 				color: white;

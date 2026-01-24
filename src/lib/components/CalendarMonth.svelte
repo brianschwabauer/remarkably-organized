@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { type CalendarEvent, type Timeframe, getWeek } from '$lib';
 	import Grid from './Grid.svelte';
+	import type { PageTemplate } from '../state/collection';
 
 	let {
 		timeframe = {} as Timeframe,
@@ -9,12 +10,16 @@
 		showWeekLinks = false,
 		useWeekSinceYear = false,
 		showNotes = true,
+		noteTemplate = 'dotted' as PageTemplate,
 	} = $props();
 </script>
 
 {#if timeframe?.month}
 	{@const numDaysBeforeStart =
 		(timeframe.start.getUTCDay() + 7 - (startWeekOnSunday ? 0 : 1)) % 7}
+	{@const numDaysAfterEnd =
+		(6 - timeframe.end.getUTCDay() + 7 + (startWeekOnSunday ? 0 : 1)) % 7}
+	{@const numDays = timeframe.end.getDate()}
 	<div class="month" class:with-weeks={showWeekLinks} class:with-notes={showNotes}>
 		{#if showWeekLinks}
 			{@const numWeeks =
@@ -24,13 +29,19 @@
 			{#each new Array(numWeeks) as _, i (i)}
 				{@const date = new Date(timeframe.weekStart.getTime() + i * 604800000)}
 				{@const week = getWeek(date, startWeekOnSunday)}
-				<a href="#{week.id}" class="week" class:last-week={i === numWeeks - 1}>
-					{#if !useWeekSinceYear && week.year && week.month && week.month !== timeframe.month}
-						{new Date(Date.UTC(week.year, week.month)).toLocaleString('default', {
-							month: 'short',
-						})}
-					{/if}
-					Week {useWeekSinceYear ? week.weekSinceYear : week.weekSinceMonth}
+				<a
+					href="#{week.id}"
+					class="week"
+					class:top-row={i === 0}
+					class:bottom-row={i === numWeeks - 1}>
+					<div class="week-label">
+						{#if !useWeekSinceYear && week.year && week.month && week.month !== timeframe.month}
+							{new Date(Date.UTC(week.year, week.month)).toLocaleString('default', {
+								month: 'short',
+							})}
+						{/if}
+						Week {useWeekSinceYear ? week.weekSinceYear : week.weekSinceMonth}
+					</div>
 				</a>
 			{/each}
 		{/if}
@@ -40,7 +51,7 @@
 			)}
 			<!-- svelte-ignore a11y_consider_explicit_label -->
 			<a
-				class="day"
+				class="day top-row"
 				href="#{date.getUTCFullYear()}-{date.getUTCMonth() + 1}-{date.getUTCDate()}">
 			</a>
 		{/each}
@@ -48,8 +59,8 @@
 			<a
 				href="#{timeframe.year}-{timeframe.month}-{day + 1}"
 				class="day"
-				class:border-top={day >
-					(6 - timeframe.start.getUTCDay() + 7 + (startWeekOnSunday ? 0 : 1)) % 7}>
+				class:top-row={day < 7 - numDaysBeforeStart}
+				class:bottom-row={day + 1 > numDays - 7 + numDaysAfterEnd}>
 				<div class="date">
 					<small>
 						{new Date(timeframe.start.getTime() + day * 86400000).toLocaleString(
@@ -68,19 +79,18 @@
 				</div>
 			</a>
 		{/each}
-		{#each new Array((6 - timeframe.end.getUTCDay() + 7 + (startWeekOnSunday ? 0 : 1)) % 7) as _, i (i)}
+		{#each new Array(numDaysAfterEnd) as _, i (i)}
 			{@const date = new Date(timeframe.end.getTime() + (i + 1) * 86400000)}
 			<!-- svelte-ignore a11y_consider_explicit_label -->
 			<a
-				class="day border-top"
+				class="day bottom-row"
 				href="#{date.getUTCFullYear()}-{date.getUTCMonth() + 1}-{date.getUTCDate()}">
 			</a>
 		{/each}
 	</div>
 	{#if showNotes}
 		<div class="notes">
-			<h3>Notes</h3>
-			<Grid display="dotted" />
+			<Grid display={noteTemplate} />
 		</div>
 	{/if}
 {/if}
@@ -92,35 +102,32 @@
 		grid-auto-rows: 1fr;
 		grid-auto-flow: dense;
 		&.with-weeks {
-			grid-template-columns: 2rem repeat(7, 1fr);
+			grid-template-columns: 48px repeat(7, 1fr);
 		}
 		width: 100%;
 		height: 100%;
 		justify-items: stretch;
 		align-items: stretch;
 		grid-gap: 0px;
-		padding: 0 1rem 1rem;
+		padding: 0 32px 32px;
 		&.with-notes {
 			height: 50%;
-			padding: 0 1rem 0;
 		}
 		.week {
 			grid-column: 1;
-			writing-mode: vertical-lr;
-			text-orientation: mixed;
-			transform: rotate(180deg);
 			display: flex;
 			align-items: center;
 			justify-content: center;
 			font-size: 0.8em;
 			color: rgba(0, 0, 0, 0.75);
-			border-top: solid 1px var(--outline);
-			border-left: solid 1px var(--outline-high);
-			margin-bottom: -1px;
-			&.last-week {
-				border-top: none;
-				margin-bottom: 0px;
+			border-top: 1px dotted var(--outline-thin);
+			&.bottom-row {
+				border-bottom: 1px dotted var(--outline-thin);
 			}
+		}
+		.week-label {
+			transform: rotate(180deg);
+			writing-mode: vertical-lr;
 		}
 		.day {
 			display: flex;
@@ -128,19 +135,20 @@
 			justify-content: start;
 			font-size: 1.05em;
 			font-weight: var(--font-weight-light);
-			border-left: solid 1px var(--outline);
+			border-left: 1px dotted var(--outline-thin);
 			line-height: 1;
-			&.border-top {
-				border-top: solid 1px var(--outline);
+			border-top: 1px dotted var(--outline-thin);
+			&.bottom-row {
+				border-bottom: 1px dotted var(--outline-thin);
 			}
 			small {
 				font-size: 0.65em;
 				opacity: 1;
 				color: currentColor;
-				margin: 0.1rem 0.2rem 0 0;
+				margin: 3.2px 6.4px 0 0;
 			}
 			.date {
-				margin: 0.5rem 0.5rem -0.25rem 0;
+				margin: 16px 16px -8px 0;
 				display: flex;
 				justify-content: end;
 				align-items: start;
@@ -149,13 +157,13 @@
 		.events {
 			display: flex;
 			flex-direction: column;
-			gap: 0.35rem;
+			gap: 11.2px;
 			justify-content: space-evenly;
 			flex: 1;
 			.event {
 				font-size: 0.5em;
 				text-align: center;
-				padding: 0 0.25rem;
+				padding: 0 8px;
 				text-wrap: balance;
 			}
 		}
@@ -166,17 +174,29 @@
 				}
 			}
 		}
+		&:not(.with-notes) {
+			.day {
+				&.top-row {
+					border-top: none;
+				}
+				&.bottom-row {
+					border-bottom: none;
+				}
+			}
+			.week {
+				&.top-row {
+					border-top: none;
+				}
+				&.bottom-row {
+					border-bottom: none;
+				}
+			}
+		}
 	}
 	.notes {
 		text-align: center;
-		border-top: solid 1px var(--outline);
 		width: 100%;
 		height: 50%;
 		padding: 0;
-		h3 {
-			font-size: 0.9em;
-			font-weight: var(--font-weight-light);
-			margin: 0.55rem 0 0.55rem;
-		}
 	}
 </style>
