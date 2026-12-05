@@ -49,7 +49,15 @@
 		{ name: 'Habit Checkboxes - Grouped by Week', value: 'habit-year-by-week' },
 		{ name: 'Habit Checkboxes - Grouped by Month', value: 'habit-year-by-month' },
 		{ name: 'Franklin Classic - Left', value: 'franklin-classic-left' },
+		{
+			name: 'Franklin Classic - Left (modified)',
+			value: 'franklin-classic-left-modified',
+		},
 		{ name: 'Franklin Classic - Right', value: 'franklin-classic-right' },
+		{
+			name: 'Franklin Classic - Right (modified)',
+			value: 'franklin-classic-right-modified',
+		},
 	];
 
 	const font = $derived(fonts.find((f) => f.name === settings.design.font) ?? fonts[0]);
@@ -527,7 +535,7 @@
 							{/each}
 						</select>
 					</fieldset>
-					{#if settings.dayPage.template === 'franklin-classic-left'}
+					{#if settings.dayPage.template.startsWith('franklin-classic-left')}
 						<fieldset>
 							<label for="classicStartHour">Schedule Start Time</label>
 							<select

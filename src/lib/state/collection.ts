@@ -40,7 +40,9 @@ export type PageTemplate =
 	| 'habit-year-by-week'
 	| 'habit-year-by-month'
 	| 'franklin-classic-left'
-	| 'franklin-classic-right';
+	| 'franklin-classic-left-modified'
+	| 'franklin-classic-right'
+	| 'franklin-classic-right-modified';
 
 export interface Collection {
 	/** The URL friendly slug used to link & id the collection */

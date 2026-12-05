@@ -145,16 +145,16 @@ export class PlannerSettings {
 		start = $state(this.defaultStart);
 		end = $state(this.defaultEnd);
 		today = $state(new Date(new Date().setUTCHours(0, 0, 0, 0)));
-		startWeekOnSunday = $state(false);
+		startWeekOnSunday = $state(true);
 	})();
 
 	/** Settings for changing the side navigation bar display */
 	readonly sideNav = new (class SideNavSettings {
 		disable = $state(false);
-		showCollectionLinks = $state(true);
+		showCollectionLinks = $state(false);
 		width = $state(52);
 		leftSide = $state(true);
-		font = $state('Bebas Neue');
+		font = $state('Acme');
 	})();
 
 	/** Settings for changing the top navigation bar display */
@@ -162,7 +162,7 @@ export class PlannerSettings {
 		disable = $state(false);
 		showCollectionLinks = $state(true);
 		height = $state(45);
-		font = $state('Bebas Neue');
+		font = $state('Acme');
 	})();
 
 	/** Settings for changing the cover page display */
@@ -173,20 +173,20 @@ export class PlannerSettings {
 		title = $state('');
 		showCollectionLinks = $state(true);
 		showCurrentDay = $state(false);
-		darkBackground = $state(true);
-		font = $state('Bebas Neue');
+		darkBackground = $state(false);
+		font = $state('Acme');
 	})();
 
 	/** Settings for changing how the year pages should work */
 	readonly yearPage = new (class YearPageSettings {
 		disable = $state(false);
 		notePagesTemplate = $state('notes-year' as PageTemplate);
-		notePagesAmount = $state(1);
+		notePagesAmount = $state(0);
 	})();
 
 	/** Settings for changing how the quarterly pages should work */
 	readonly quarterPage = new (class QuarterPageSettings {
-		disable = $state(false);
+		disable = $state(true);
 		notePagesTemplate = $state('notes-quarter' as PageTemplate);
 		notePagesAmount = $state(1);
 	})();
@@ -196,12 +196,12 @@ export class PlannerSettings {
 		disable = $state(false);
 		template = $state('calendar-month-with-notes' as PageTemplate);
 		notePagesTemplate = $state('dotted' as PageTemplate);
-		notePagesAmount = $state(2);
+		notePagesAmount = $state(0);
 	})();
 
 	/** Settings for changing how the weekly pages should work */
 	readonly weekPage = new (class WeekPageSettings {
-		disable = $state(false);
+		disable = $state(true);
 		template = $state('agenda-week' as PageTemplate);
 		notePagesTemplate = $state('dotted' as PageTemplate);
 		notePagesAmount = $state(0);
@@ -221,9 +221,9 @@ export class PlannerSettings {
 	/** Settings for changing how the daily pages should work */
 	readonly dayPage = new (class DayPageSettings {
 		disable = $state(false);
-		template = $state('notes-day' as PageTemplate);
-		notePagesTemplate = $state('dotted' as PageTemplate);
-		notePagesAmount = $state(0);
+		template = $state('franklin-classic-left-modified' as PageTemplate);
+		notePagesTemplate = $state('franklin-classic-right-modified' as PageTemplate);
+		notePagesAmount = $state(1);
 		classicStartHour = $state(5);
 		classicEndHour = $state(20);
 		sideNavDisplay = $state(
@@ -240,19 +240,11 @@ export class PlannerSettings {
 	/** The list of extra note/goals collections in addition to the planner pages */
 	collections = $state([
 		{
-			id: 'notes',
-			name: 'Notes',
-			total: 40,
-			type: 'dotted',
+			id: 'habits',
+			name: 'Habits',
+			total: 10,
+			type: 'habit-year-by-month',
 			numIndexPages: 2,
-			numPagesPerItem: 1,
-		},
-		{
-			id: 'goals',
-			name: 'Goals',
-			total: 1,
-			type: 'habit-year-by-week',
-			numIndexPages: 0,
 			numPagesPerItem: 1,
 		},
 	] as Collection[]);

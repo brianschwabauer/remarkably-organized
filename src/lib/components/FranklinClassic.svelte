@@ -5,7 +5,7 @@
 	let {
 		timeframe = {} as Timeframe,
 		settings = {} as PlannerSettings,
-		mode = 'left' as 'left' | 'right',
+		mode = 'left' as 'left' | 'left-modified' | 'right' | 'right-modified',
 	} = $props();
 
 	// Helper to get mini calendar data
@@ -59,6 +59,15 @@
 		return h;
 	});
 
+	/** The schedule hours split into two equal-height columns for the modified left page */
+	const hourColumns = $derived.by(() => {
+		const half = Math.ceil(hours.length / 2);
+		const first: (number | null)[] = hours.slice(0, half);
+		const second: (number | null)[] = hours.slice(half);
+		while (second.length < first.length) second.push(null);
+		return [first, second];
+	});
+
 	// Check if a link should be active (i.e. if the page exists)
 	function hasMonthPage(year: number, month: number) {
 		return settings.months.some((m) => m.year === year && m.month === month);
@@ -71,8 +80,8 @@
 	}
 </script>
 
-{#snippet LeftPage()}
-	<div class="left-page">
+{#snippet LeftPage(modified = false)}
+	<div class="left-page" class:modified>
 		<header class="franklin-header">
 			<div class="date-big">
 				<div class="day-num">{timeframe.start.getUTCDate()}</div>
@@ -173,54 +182,85 @@
 			</div>
 		</header>
 
-		<div class="main-content">
-			<div class="tasks-col">
-				<h3>Prioritized Daily Task List</h3>
-				<div class="task-table">
-					<div class="task-header">
-						<span class="task-col-extra heavy-arrow">⬇</span>
-						<span class="task-col-extra">ABC</span>
-						<span class="task-title">Tasks</span>
-					</div>
-					{#each new Array(23) as _}
-						<div class="task-row">
-							<div class="task-col-extra"></div>
-							<div class="task-col-extra"></div>
-							<div class="task-input"></div>
-						</div>
-					{/each}
+		{#if modified}
+			<div class="main-content-modified">
+				<div class="tasks-full">
+					<h3>Prioritized Daily Task List</h3>
+					{@render TaskTable(10, true)}
 				</div>
-				<div class="daily-tracker">
-					<h3>Daily Tracker</h3>
-					<div class="tracker-box">
-						<div class="tracker-lines">
-							{#each new Array(8) as _}
-								<div class="line"></div>
-							{/each}
-						</div>
+				<div class="schedule-bottom">
+					<h3>Appointment Schedule</h3>
+					<div class="schedule-columns">
+						{#each hourColumns as column}
+							<div class="schedule-table">
+								{#each column as hour}
+									<div class="schedule-row">
+										<div class="time-label">{hour ?? ''}</div>
+										<div class="schedule-inputs">
+											<div class="half-hour"></div>
+											<div class="half-hour"></div>
+										</div>
+									</div>
+								{/each}
+							</div>
+						{/each}
 					</div>
 				</div>
 			</div>
-			<div class="schedule-col">
-				<h3>Appointment Schedule</h3>
-				<div class="schedule-table">
-					{#each hours as hour, i}
-						<div class="schedule-row">
-							<div class="time-label">{hour}</div>
-							<div class="schedule-inputs">
-								<div class="half-hour"></div>
-								<div class="half-hour"></div>
+		{:else}
+			<div class="main-content">
+				<div class="tasks-col">
+					<h3>Prioritized Daily Task List</h3>
+					{@render TaskTable(23)}
+					<div class="daily-tracker">
+						<h3>Daily Tracker</h3>
+						<div class="tracker-box">
+							<div class="tracker-lines">
+								{#each new Array(8) as _}
+									<div class="line"></div>
+								{/each}
 							</div>
 						</div>
-					{/each}
-					<div class="schedule-row footer"></div>
+					</div>
+				</div>
+				<div class="schedule-col">
+					<h3>Appointment Schedule</h3>
+					<div class="schedule-table">
+						{#each hours as hour}
+							<div class="schedule-row">
+								<div class="time-label">{hour}</div>
+								<div class="schedule-inputs">
+									<div class="half-hour"></div>
+									<div class="half-hour"></div>
+								</div>
+							</div>
+						{/each}
+						<div class="schedule-row footer"></div>
+					</div>
 				</div>
 			</div>
-		</div>
+		{/if}
 	</div>
 {/snippet}
 
-{#snippet RightPage()}
+{#snippet TaskTable(rows: number, wide = false)}
+	<div class="task-table" class:wide>
+		<div class="task-header">
+			<span class="task-col-extra heavy-arrow">⬇</span>
+			<span class="task-col-extra">ABC</span>
+			<span class="task-title">Tasks</span>
+		</div>
+		{#each new Array(rows) as _}
+			<div class="task-row">
+				<div class="task-col-extra"></div>
+				<div class="task-col-extra"></div>
+				<div class="task-input"></div>
+			</div>
+		{/each}
+	</div>
+{/snippet}
+
+{#snippet RightPage(lines = 45)}
 	<div class="right-page">
 		<header>
 			<div class="date-right">
@@ -251,7 +291,7 @@
 		<div class="notes-container">
 			<h3>Daily Notes</h3>
 			<div class="notes-grid">
-				<Grid display="lined" lines={45} />
+				<Grid display="lined" {lines} />
 			</div>
 		</div>
 	</div>
@@ -260,8 +300,12 @@
 <div class="franklin-container {mode}">
 	{#if mode === 'left'}
 		{@render LeftPage()}
+	{:else if mode === 'left-modified'}
+		{@render LeftPage(true)}
 	{:else if mode === 'right'}
 		{@render RightPage()}
+	{:else if mode === 'right-modified'}
+		{@render RightPage(25)}
 	{/if}
 </div>
 
@@ -468,6 +512,9 @@
 				flex: 1;
 			}
 		}
+		&.wide .task-col-extra {
+			width: 52px;
+		}
 	}
 
 	.daily-tracker {
@@ -483,6 +530,32 @@
 					}
 				}
 			}
+		}
+	}
+
+	.main-content-modified {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		gap: 0.75rem;
+		overflow: hidden;
+
+		.tasks-full {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.schedule-bottom {
+			flex: 0 0 44%;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.schedule-columns {
+			flex: 1;
+			display: flex;
+			gap: 0.75rem;
 		}
 	}
 
